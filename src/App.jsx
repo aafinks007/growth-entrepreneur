@@ -1,29 +1,49 @@
+import { lazy, Suspense, useState, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
-import GlobalSearch from './components/GlobalSearch';
-import AIAssistant from './components/AIAssistant';
 import Home from './pages/Home';
-import Services from './pages/Services';
-import ServiceDetail from './pages/ServiceDetail';
-import Projects from './pages/Projects';
-import ProjectCategory from './pages/ProjectCategory';
-import Clients from './pages/Clients';
-import ClientDetail from './pages/ClientDetail';
-import Contact from './pages/Contact';
-import Businesses from './pages/Businesses';
-import BusinessDetail from './pages/BusinessDetail';
-
-import AdminLogin from './pages/Admin/AdminLogin';
-import AdminDashboard from './pages/Admin/AdminDashboard';
 import ScrollToTop from './components/ScrollToTop';
 
+// Route-level code splitting: each page loads only when visited
+const Services = lazy(() => import('./pages/Services'));
+const ServiceDetail = lazy(() => import('./pages/ServiceDetail'));
+const Projects = lazy(() => import('./pages/Projects'));
+const ProjectCategory = lazy(() => import('./pages/ProjectCategory'));
+const Clients = lazy(() => import('./pages/Clients'));
+const ClientDetail = lazy(() => import('./pages/ClientDetail'));
+const Contact = lazy(() => import('./pages/Contact'));
+const Businesses = lazy(() => import('./pages/Businesses'));
+const BusinessDetail = lazy(() => import('./pages/BusinessDetail'));
+const AdminLogin = lazy(() => import('./pages/Admin/AdminLogin'));
+const AdminDashboard = lazy(() => import('./pages/Admin/AdminDashboard'));
+
+// Non-critical widgets load after the page is idle
+const GlobalSearch = lazy(() => import('./components/GlobalSearch'));
+const AIAssistant = lazy(() => import('./components/AIAssistant'));
+
+const useWhenIdle = () => {
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    const run = () => setReady(true);
+    const id = 'requestIdleCallback' in window ? window.requestIdleCallback(run, { timeout: 3000 }) : setTimeout(run, 2000);
+    return () => ('cancelIdleCallback' in window ? window.cancelIdleCallback(id) : clearTimeout(id));
+  }, []);
+  return ready;
+};
+
+const PageLoader = () => (
+  <div style={{ paddingTop: '140px', minHeight: '60vh', textAlign: 'center', color: 'var(--accent)' }}>Loading...</div>
+);
+
 function App() {
+  const idle = useWhenIdle();
   return (
     <Router>
       <ScrollToTop />
       <div className="App">
         <Navbar />
+        <Suspense fallback={<PageLoader />}>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/services" element={<Services />} />
@@ -38,9 +58,14 @@ function App() {
           <Route path="/admin" element={<AdminLogin />} />
           <Route path="/admin/dashboard" element={<AdminDashboard />} />
         </Routes>
+        </Suspense>
         <Footer />
-        <GlobalSearch />
-        <AIAssistant />
+        {idle && (
+          <Suspense fallback={null}>
+            <GlobalSearch />
+            <AIAssistant />
+          </Suspense>
+        )}
         
         {/* Fixed WhatsApp Button */}
         <a 
