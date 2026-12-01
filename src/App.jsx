@@ -33,12 +33,12 @@ const useWhenIdle = () => {
   return ready;
 };
 
-// AI assistant is hidden unless switched on in Admin > AI Assistant
+// AI assistant is shown unless switched off in Admin > AI Assistant
 const useAIEnabled = (idle) => {
   const [enabled, setEnabled] = useState(false);
   useEffect(() => {
     if (!idle) return;
-    getSetting('show_ai_assistant', false).then((v) => setEnabled(v === true)).catch(() => {});
+    getSetting('show_ai_assistant', true).then((v) => setEnabled(v === true)).catch(() => {});
   }, [idle]);
   return enabled;
 };

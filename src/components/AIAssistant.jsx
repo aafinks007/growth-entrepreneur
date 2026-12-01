@@ -9,7 +9,7 @@ const AIAssistant = () => {
   const [settings, setSettings] = useState({ avatar_url: '/aafin-avatar.jpg', waving_avatar_url: '/aafin-avatar-waving.jpg' });
   const [sessionId] = useState(crypto.randomUUID ? crypto.randomUUID() : Date.now().toString());
   const [messages, setMessages] = useState([
-    { role: 'assistant', content: "Hi there! 👋 I am Aafin, your Growth Entrepreneur. How can I help you scale your business today? 🚀💡" }
+    { role: 'assistant', content: "Hi there! 👋 I'm Aafin. Ask me anything about SEO, ads, social media or growing your business. Share your website link and I'll check its SEO for you. 🚀" }
   ]);
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
@@ -103,7 +103,7 @@ const AIAssistant = () => {
       setMessages(prev => [...prev, { role: 'assistant', content: data.reply }]);
     } catch (error) {
       console.error(error);
-      setMessages(prev => [...prev, { role: 'assistant', content: `Error: ${error.message}` }]);
+      setMessages(prev => [...prev, { role: 'assistant', content: "Sorry, I couldn't answer right now. Please try again in a moment, or message me on WhatsApp and I'll help you directly." }]);
     } finally {
       setIsLoading(false);
     }

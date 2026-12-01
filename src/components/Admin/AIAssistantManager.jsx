@@ -12,7 +12,7 @@ const AIAssistantManager = () => {
   const [savingToggle, setSavingToggle] = useState(false);
 
   useEffect(() => {
-    getSetting('show_ai_assistant', false).then((v) => setAiVisible(v === true));
+    getSetting('show_ai_assistant', true).then((v) => setAiVisible(v === true));
   }, []);
 
   const toggleAIVisibility = async () => {
