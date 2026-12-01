@@ -4,6 +4,7 @@ import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import Home from './pages/Home';
 import ScrollToTop from './components/ScrollToTop';
+import { getSetting } from './lib/siteSettings';
 
 // Route-level code splitting: each page loads only when visited
 const Services = lazy(() => import('./pages/Services'));
@@ -32,12 +33,23 @@ const useWhenIdle = () => {
   return ready;
 };
 
+// AI assistant is hidden unless switched on in Admin > AI Assistant
+const useAIEnabled = (idle) => {
+  const [enabled, setEnabled] = useState(false);
+  useEffect(() => {
+    if (!idle) return;
+    getSetting('show_ai_assistant', false).then((v) => setEnabled(v === true)).catch(() => {});
+  }, [idle]);
+  return enabled;
+};
+
 const PageLoader = () => (
   <div style={{ paddingTop: '140px', minHeight: '60vh', textAlign: 'center', color: 'var(--accent)' }}>Loading...</div>
 );
 
 function App() {
   const idle = useWhenIdle();
+  const aiEnabled = useAIEnabled(idle);
   return (
     <Router>
       <ScrollToTop />
@@ -63,7 +75,7 @@ function App() {
         {idle && (
           <Suspense fallback={null}>
             <GlobalSearch />
-            <AIAssistant />
+            {aiEnabled && <AIAssistant />}
           </Suspense>
         )}
         

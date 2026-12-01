@@ -1,16 +1,30 @@
-# React + Vite
+# Aafin K S – Portfolio (growth-entrepreneur)
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+React + Vite site deployed on Vercel. Content is managed from `/admin` (Supabase).
 
-Currently, two official plugins are available:
+## Run locally
+```
+npm install
+npm run dev      # local preview
+npm run build    # production build (what Vercel runs)
+```
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Deploy
+Push to `main` on GitHub (aafinks007/growth-entrepreneur). Vercel builds and deploys automatically.
 
-## React Compiler
+## Admin features
+- **Uploads are compressed automatically**: images become WebP (max 1920px); videos over 4 MB are
+  converted to H.264 MP4 (max 1280px) in the browser before upload. If compression fails the
+  original file is uploaded. Code: `src/lib/compressMedia.js`, hooked in `src/supabaseClient.js`.
+- **AI Assistant on/off**: Admin → AI Assistant → "Show AI Assistant on website" (stored in the
+  `settings` table as `show_ai_assistant`). Hidden by default.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## AI chat API
+`api/chat.js` (Vercel function at `/api/chat`). Set `GEMINI_API_KEY` in
+Vercel → Project → Settings → Environment Variables. Never commit `.env`.
 
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Structure
+- `src/pages` – public pages and `/admin`
+- `src/components` – shared UI (`Admin/` = admin panel sections, `LazyMedia.jsx` = lazy images/videos)
+- `src/lib` – helpers (media compression, site settings)
+- `public` – logo, favicon, AI avatars

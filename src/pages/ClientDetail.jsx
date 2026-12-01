@@ -1,6 +1,7 @@
 import { useParams, Link, Navigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { useState, useEffect } from 'react';
+import { LazyVideo, LazyBg } from '../components/LazyMedia';
 import { supabase } from '../supabaseClient';
 
 const ClientDetail = () => {
@@ -94,12 +95,8 @@ const ClientDetail = () => {
                   className="project-card"
                 >
                   {item.video ? (
-                    <video 
+                    <LazyVideo 
                       src={item.video}
-                      autoPlay
-                      loop
-                      muted
-                      playsInline
                       style={{
                         width: '100%',
                         height: '100%',
@@ -109,9 +106,9 @@ const ClientDetail = () => {
                       className="project-image"
                     />
                   ) : item.image ? (
-                    <div 
+                    <LazyBg 
+                      image={item.image}
                       style={{ 
-                        backgroundImage: `url(${item.image})`,
                         backgroundSize: 'cover',
                         backgroundPosition: 'center',
                         width: '100%',

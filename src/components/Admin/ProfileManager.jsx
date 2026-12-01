@@ -163,7 +163,7 @@ const ProfileManager = () => {
         <h3 style={{ color: 'var(--accent)', marginBottom: '1.5rem' }}>Basic Info & Photo</h3>
         
         <div style={{ display: 'flex', gap: '2rem', flexWrap: 'wrap' }}>
-          <div style={{ minWidth: '200px' }}>
+          <div style={{ minWidth: 'min(200px, 100%)' }}>
             <label style={{ display: 'block', marginBottom: '0.5rem' }}>Profile Photo</label>
             {profile.photo_url && (
               <img src={profile.photo_url} alt="Profile" style={{ width: '150px', height: '150px', objectFit: 'cover', borderRadius: '8px', marginBottom: '1rem', background: '#fff' }} />
@@ -172,7 +172,7 @@ const ProfileManager = () => {
             {uploading && <p style={{ color: 'var(--accent)' }}>Uploading...</p>}
           </div>
 
-          <div style={{ flex: 1, minWidth: '300px' }}>
+          <div style={{ flex: 1, minWidth: 'min(300px, 100%)' }}>
             <label style={{ display: 'block', marginBottom: '0.5rem' }}>Bio / Description</label>
             <textarea 
               value={profile.bio} 

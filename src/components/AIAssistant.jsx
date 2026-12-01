@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { MessageCircle, X, Send, Bot, ImagePlus } from 'lucide-react';
-import { supabase } from '../../supabaseClient';
+import { supabase } from '../supabaseClient';
 
 const AIAssistant = () => {
   const [isOpen, setIsOpen] = useState(false);

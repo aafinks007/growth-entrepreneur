@@ -190,7 +190,7 @@ const CategoriesManager = () => {
 
           <div style={{ width: '100%', height: '1px', background: 'rgba(255,255,255,0.1)', margin: '1rem 0' }} />
 
-          <div style={{ flex: 1, minWidth: '200px' }}>
+          <div style={{ flex: 1, minWidth: 'min(200px, 100%)' }}>
             <label style={{ display: 'block', marginBottom: '0.5rem' }}>Title (e.g. SEO & Web Optimization)</label>
             <input 
               required type="text" 
@@ -198,7 +198,7 @@ const CategoriesManager = () => {
               style={{ width: '100%', padding: '0.8rem', borderRadius: '4px', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)', color: '#fff' }}
             />
           </div>
-          <div style={{ flex: 1, minWidth: '200px' }}>
+          <div style={{ flex: 1, minWidth: 'min(200px, 100%)' }}>
             <label style={{ display: 'block', marginBottom: '0.5rem' }}>Sub Name / Category (e.g. Digital Marketing)</label>
             <input 
               required type="text" 
@@ -206,7 +206,7 @@ const CategoriesManager = () => {
               style={{ width: '100%', padding: '0.8rem', borderRadius: '4px', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)', color: '#fff' }}
             />
           </div>
-          <div style={{ flex: 1, minWidth: '200px' }}>
+          <div style={{ flex: 1, minWidth: 'min(200px, 100%)' }}>
             <label style={{ display: 'block', marginBottom: '0.5rem' }}>Slug (optional, auto-generated if blank)</label>
             <input 
               type="text" 

@@ -216,7 +216,7 @@ const AdminDashboard = () => {
               fontWeight: '600'
             }}
           >
-            AI Assistant Logs
+            AI Assistant
           </button>
         </div>
 

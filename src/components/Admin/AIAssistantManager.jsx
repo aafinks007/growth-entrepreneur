@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { supabase } from '../../supabaseClient';
+import { getSetting, setSetting } from '../../lib/siteSettings';
 import { Upload, MessageSquare, Clock, ImageIcon, Trash2 } from 'lucide-react';
 
 const AIAssistantManager = () => {
@@ -7,6 +8,25 @@ const AIAssistantManager = () => {
   const [logs, setLogs] = useState([]);
   const [loading, setLoading] = useState(true);
   const [uploading, setUploading] = useState(false);
+  const [aiVisible, setAiVisible] = useState(false);
+  const [savingToggle, setSavingToggle] = useState(false);
+
+  useEffect(() => {
+    getSetting('show_ai_assistant', false).then((v) => setAiVisible(v === true));
+  }, []);
+
+  const toggleAIVisibility = async () => {
+    const next = !aiVisible;
+    setSavingToggle(true);
+    try {
+      await setSetting('show_ai_assistant', next);
+      setAiVisible(next);
+    } catch (err) {
+      alert('Could not save setting: ' + err.message);
+    } finally {
+      setSavingToggle(false);
+    }
+  };
 
   useEffect(() => {
     fetchData();
@@ -105,6 +125,24 @@ const AIAssistantManager = () => {
         <MessageSquare color="var(--accent)" />
         AI Assistant Management
       </h2>
+
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '1rem', background: 'rgba(255,255,255,0.05)', padding: '1.25rem 1.5rem', borderRadius: '12px', border: '1px solid rgba(255,255,255,0.1)', marginBottom: '2rem' }}>
+        <div>
+          <h3 style={{ margin: 0, fontSize: '1.1rem' }}>Show AI Assistant on website</h3>
+          <p style={{ margin: '0.25rem 0 0', color: 'var(--text-secondary)', fontSize: '0.9rem' }}>
+            {aiVisible ? 'Visible to visitors.' : 'Hidden from visitors.'}
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={toggleAIVisibility}
+          disabled={savingToggle}
+          aria-pressed={aiVisible}
+          style={{ minWidth: '110px', padding: '0.7rem 1.2rem', borderRadius: '999px', border: 'none', cursor: 'pointer', fontWeight: 600, color: '#fff', background: aiVisible ? '#16a34a' : 'rgba(255,255,255,0.15)', opacity: savingToggle ? 0.6 : 1 }}
+        >
+          {savingToggle ? 'Saving...' : aiVisible ? 'ON' : 'OFF'}
+        </button>
+      </div>
 
       <div className="admin-ai-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '2rem', marginBottom: '3rem' }}>
         <div style={{ background: 'rgba(255,255,255,0.05)', padding: '1.5rem', borderRadius: '12px', border: '1px solid rgba(255,255,255,0.1)' }}>

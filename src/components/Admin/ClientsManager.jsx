@@ -215,7 +215,7 @@ const ClientsManager = () => {
             </div>
           </div>
           
-          <div style={{ flex: 1, minWidth: '200px' }}>
+          <div style={{ flex: 1, minWidth: 'min(200px, 100%)' }}>
             <label style={{ display: 'block', marginBottom: '0.5rem' }}>Client Name</label>
             <input 
               required type="text" 
@@ -223,7 +223,7 @@ const ClientsManager = () => {
               style={{ width: '100%', padding: '0.8rem', borderRadius: '4px', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)', color: '#fff' }}
             />
           </div>
-          <div style={{ flex: 1, minWidth: '200px' }}>
+          <div style={{ flex: 1, minWidth: 'min(200px, 100%)' }}>
             <label style={{ display: 'block', marginBottom: '0.5rem' }}>Location</label>
             <input 
               required type="text" 

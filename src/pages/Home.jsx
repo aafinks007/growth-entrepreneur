@@ -62,14 +62,12 @@ const Home = () => {
   useEffect(() => {
     const fetchData = async () => {
       setLoading(true);
-      // Fetch Profile
-      const { data: profileData } = await supabase.from('profile_info').select('*').eq('id', 1).single();
+      const [{ data: profileData }, { data: imagesData }] = await Promise.all([
+        supabase.from('profile_info').select('*').eq('id', 1).single(),
+        supabase.from('home_images').select('*').eq('is_visible', true).order('order_index', { ascending: true }).order('created_at', { ascending: false }),
+      ]);
       if (profileData) setProfile(profileData);
-
-      // Fetch Home Images
-      const { data: imagesData } = await supabase.from('home_images').select('*').eq('is_visible', true).order('order_index', { ascending: true }).order('created_at', { ascending: false });
       if (imagesData) setHomeImages(imagesData);
-
       setLoading(false);
     };
     fetchData();
@@ -106,6 +104,7 @@ const Home = () => {
               src={selectedImage} 
               controls
               autoPlay
+              playsInline
               style={{ maxWidth: '95%', maxHeight: '95%', borderRadius: '8px', boxShadow: '0 0 30px rgba(0,0,0,0.5)' }}
               onClick={(e) => e.stopPropagation()}
             />
@@ -133,12 +132,12 @@ const Home = () => {
       {/* Animated Digital Background */}
       {show3D && <Suspense fallback={null}><NetworkBackground /></Suspense>}
 
-      <section className="hero" style={{ minHeight: 'auto', padding: '4rem 0', position: 'relative', zIndex: 10 }}>
+      <section className="hero" style={{ minHeight: 'auto', padding: 'clamp(2rem, 8vw, 4rem) 0', position: 'relative', zIndex: 10 }}>
         <div className="container">
           <div style={{
             display: 'flex',
             flexDirection: 'column',
-            gap: '4rem',
+            gap: 'clamp(1.5rem, 5vw, 4rem)',
             alignItems: 'center',
             justifyContent: 'center',
             minHeight: '60vh'
@@ -146,7 +145,7 @@ const Home = () => {
             <div style={{
               display: 'flex',
               flexWrap: 'wrap',
-              gap: '4rem',
+              gap: 'clamp(1.5rem, 5vw, 4rem)',
               alignItems: 'center',
               justifyContent: 'center',
               width: '100%'
@@ -224,7 +223,7 @@ const Home = () => {
                 initial={{ opacity: 0, x: 30 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.8, delay: 0.2 }}
-                style={{ flex: '1', minWidth: '300px', maxWidth: '600px', position: 'relative' }}
+                style={{ flex: '1', minWidth: 'min(300px, 100%)', maxWidth: '600px', position: 'relative' }}
               >
                 {/* Glowing orb behind text */}
                 <div style={{ position: 'absolute', top: '-100px', left: '-50px', width: '300px', height: '300px', background: 'radial-gradient(circle, rgba(59,130,246,0.15) 0%, transparent 70%)', filter: 'blur(40px)', zIndex: -1 }}></div>
@@ -250,7 +249,7 @@ const Home = () => {
                   {profile.bio}
                 </motion.p>
 
-                <div style={{ display: 'flex', gap: '3rem', flexWrap: 'wrap' }}>
+                <div style={{ display: 'flex', gap: 'clamp(1.5rem, 5vw, 3rem)', flexWrap: 'wrap' }}>
                   <motion.div whileHover={{ scale: 1.05 }}>
                     <h2 style={{ fontSize: 'clamp(2rem, 6vw, 3rem)', marginBottom: '0.5rem', color: 'var(--accent)' }}>
                       +<AnimatedCounter from={0} to={profile.years_experience} duration={1.5} />
@@ -281,7 +280,7 @@ const Home = () => {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 1.2, duration: 0.8 }}
-                  style={{ marginTop: '3rem', display: 'flex', gap: '1rem' }}
+                  style={{ marginTop: '3rem', display: 'flex', gap: '1rem', flexWrap: 'wrap' }}
                 >
                   <Link to="/services" className="btn btn-primary" style={{ background: 'var(--accent)', color: '#fff' }}>
                     View Services
@@ -297,7 +296,7 @@ const Home = () => {
       </section>
 
       {/* Professional Experience Section */}
-      <section style={{ backgroundColor: 'var(--bg-secondary)', padding: '6rem 0', position: 'relative', zIndex: 10 }}>
+      <section style={{ backgroundColor: 'var(--bg-secondary)', padding: 'clamp(3rem, 10vw, 6rem) 0', position: 'relative', zIndex: 10 }}>
         <div className="container">
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
@@ -306,7 +305,7 @@ const Home = () => {
             transition={{ duration: 0.8 }}
             style={{ marginBottom: '4rem' }}
           >
-            <h2 style={{ fontSize: '2.5rem', marginBottom: '1.5rem', color: 'var(--accent)' }}>Professional Experience</h2>
+            <h2 style={{ fontSize: 'clamp(1.75rem, 6vw, 2.5rem)', marginBottom: '1.5rem', color: 'var(--accent)' }}>Professional Experience</h2>
             
             <div style={{ display: 'flex', flexDirection: 'column', gap: '2.5rem' }}>
               {profile.experience && profile.experience.filter(exp => exp.is_visible !== false).map((exp, index) => (
@@ -326,7 +325,7 @@ const Home = () => {
       </section>
 
       {/* Key Skills Section */}
-      <section style={{ padding: '6rem 0', position: 'relative', zIndex: 10 }}>
+      <section style={{ padding: 'clamp(3rem, 10vw, 6rem) 0', position: 'relative', zIndex: 10 }}>
         <div className="container">
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
@@ -334,7 +333,7 @@ const Home = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
           >
-            <h2 style={{ fontSize: '2.5rem', marginBottom: '2rem', textAlign: 'center' }}>Key Skills & Expertise</h2>
+            <h2 style={{ fontSize: 'clamp(1.75rem, 6vw, 2.5rem)', marginBottom: '2rem', textAlign: 'center' }}>Key Skills & Expertise</h2>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem', justifyContent: 'center', maxWidth: '900px', margin: '0 auto' }}>
               {profile.skills && profile.skills.map((skill, index) => {
                 const isVisible = typeof skill === 'string' ? true : skill.is_visible;
@@ -399,7 +398,7 @@ const GallerySection = ({ homeImages, setSelectedImage, navigate }) => {
   };
 
   return (
-    <section style={{ backgroundColor: 'var(--bg-secondary)', padding: '6rem 0', position: 'relative', zIndex: 10 }}>
+    <section style={{ backgroundColor: 'var(--bg-secondary)', padding: 'clamp(3rem, 10vw, 6rem) 0', position: 'relative', zIndex: 10 }}>
       <div className="container">
         <motion.div 
           initial={{ opacity: 0, y: 20 }}
@@ -407,11 +406,11 @@ const GallerySection = ({ homeImages, setSelectedImage, navigate }) => {
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
         >
-          <h2 style={{ fontSize: '2.5rem', marginBottom: '3rem', textAlign: 'center', color: 'var(--accent)' }}>Gallery</h2>
+          <h2 style={{ fontSize: 'clamp(1.75rem, 6vw, 2.5rem)', marginBottom: '3rem', textAlign: 'center', color: 'var(--accent)' }}>Gallery</h2>
           
           <div style={{ 
             display: 'grid', 
-            gridTemplateColumns: 'repeat(auto-fill, minmax(250px, 1fr))', 
+            gridTemplateColumns: 'repeat(auto-fill, minmax(min(250px, 100%), 1fr))', 
             gap: '1.5rem'
           }}>
             {currentImages.map((img, idx) => (

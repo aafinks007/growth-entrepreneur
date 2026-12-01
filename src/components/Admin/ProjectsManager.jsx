@@ -290,32 +290,32 @@ const ProjectsManager = () => {
 
           <div style={{ width: '100%', height: '1px', background: 'rgba(255,255,255,0.1)', margin: '1rem 0' }} />
 
-          <div style={{ flex: 1, minWidth: '250px' }}>
+          <div style={{ flex: 1, minWidth: 'min(250px, 100%)' }}>
             <label style={{ display: 'block', marginBottom: '0.5rem' }}>Project Title</label>
             <input required type="text" value={formData.title} onChange={e => setFormData({...formData, title: e.target.value})} style={{ width: '100%', padding: '0.8rem', borderRadius: '4px', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)', color: '#fff' }} />
           </div>
-          <div style={{ flex: 1, minWidth: '200px' }}>
+          <div style={{ flex: 1, minWidth: 'min(200px, 100%)' }}>
             <label style={{ display: 'block', marginBottom: '0.5rem' }}>Category</label>
             <select required value={formData.category_id} onChange={e => setFormData({...formData, category_id: e.target.value})} style={{ width: '100%', padding: '0.8rem', borderRadius: '4px', background: 'rgba(0,0,0,0.8)', border: '1px solid rgba(255,255,255,0.1)', color: '#fff' }}>
               <option value="">Select Category...</option>
               {categories.map(cat => <option key={cat.id} value={cat.id}>{cat.title}</option>)}
             </select>
           </div>
-          <div style={{ flex: 1, minWidth: '200px' }}>
+          <div style={{ flex: 1, minWidth: 'min(200px, 100%)' }}>
             <label style={{ display: 'block', marginBottom: '0.5rem' }}>Client (Optional)</label>
             <select value={formData.client_id} onChange={e => setFormData({...formData, client_id: e.target.value})} style={{ width: '100%', padding: '0.8rem', borderRadius: '4px', background: 'rgba(0,0,0,0.8)', border: '1px solid rgba(255,255,255,0.1)', color: '#fff' }}>
               <option value="">No Client</option>
               {clients.map(client => <option key={client.id} value={client.id}>{client.name}</option>)}
             </select>
           </div>
-          <div style={{ flex: 1, minWidth: '200px' }}>
+          <div style={{ flex: 1, minWidth: 'min(200px, 100%)' }}>
             <label style={{ display: 'block', marginBottom: '0.5rem' }}>Business (Optional)</label>
             <select value={formData.business_id} onChange={e => setFormData({...formData, business_id: e.target.value})} style={{ width: '100%', padding: '0.8rem', borderRadius: '4px', background: 'rgba(0,0,0,0.8)', border: '1px solid rgba(255,255,255,0.1)', color: '#fff' }}>
               <option value="">No Business</option>
               {businesses.map(business => <option key={business.id} value={business.id}>{business.name}</option>)}
             </select>
           </div>
-          <div style={{ flex: 1, minWidth: '250px' }}>
+          <div style={{ flex: 1, minWidth: 'min(250px, 100%)' }}>
             <label style={{ display: 'block', marginBottom: '0.5rem' }}>Live Website Link (Optional)</label>
             <input type="url" placeholder="https://example.com" value={formData.website_link} onChange={e => setFormData({...formData, website_link: e.target.value})} style={{ width: '100%', padding: '0.8rem', borderRadius: '4px', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)', color: '#fff' }} />
           </div>

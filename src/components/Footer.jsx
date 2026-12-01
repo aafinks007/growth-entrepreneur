@@ -10,7 +10,7 @@ const Footer = () => {
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
         >
-          <div style={{ flex: '1', minWidth: '250px' }}>
+          <div style={{ flex: '1', minWidth: 'min(250px, 100%)' }}>
             <Link to="/" className="logo" style={{ display: 'inline-block', marginBottom: '1rem' }}>
               <img src="/aafin-logo.webp" alt="Aafin K S Logo" className="footer-logo" width="60" height="60" loading="lazy" decoding="async" />
             </Link>

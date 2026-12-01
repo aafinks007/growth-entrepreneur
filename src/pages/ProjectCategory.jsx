@@ -1,6 +1,7 @@
 import { useParams, Link, Navigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { useState, useEffect } from 'react';
+import { LazyVideo, LazyBg } from '../components/LazyMedia';
 import { supabase } from '../supabaseClient';
 
 const ProjectCategory = () => {
@@ -96,6 +97,7 @@ const ProjectCategory = () => {
                 src={selectedMedia.url} 
                 controls
                 autoPlay
+                playsInline
                 style={{ maxWidth: '95%', maxHeight: '95%', borderRadius: '8px', boxShadow: '0 0 30px rgba(0,0,0,0.5)' }}
                 onClick={(e) => e.stopPropagation()} 
               />
@@ -178,12 +180,8 @@ const ProjectCategory = () => {
                   className="project-card"
                 >
                   {item.video ? (
-                    <video 
+                    <LazyVideo 
                       src={item.video}
-                      autoPlay
-                      loop
-                      muted
-                      playsInline
                       style={{
                         width: '100%',
                         height: '100%',
@@ -193,9 +191,9 @@ const ProjectCategory = () => {
                       className="project-image"
                     />
                   ) : item.image ? (
-                    <div 
+                    <LazyBg 
+                      image={item.image}
                       style={{ 
-                        backgroundImage: `url(${item.image})`,
                         backgroundSize: 'cover',
                         backgroundPosition: 'center',
                         width: '100%',

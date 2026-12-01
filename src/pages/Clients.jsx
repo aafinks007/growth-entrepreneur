@@ -47,7 +47,7 @@ const Clients = () => {
         ) : (
           <div style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(200px, 100%), 1fr))',
             gap: '2rem',
             maxWidth: '900px',
             margin: '0 auto'
@@ -105,6 +105,8 @@ const Clients = () => {
                         <img 
                           src={client.logo_url} 
                           alt={client.name} 
+                          loading="lazy"
+                          decoding="async"
                           style={{ width: '100%', height: '100%', objectFit: 'contain' }} 
                         />
                       </div>
@@ -127,7 +129,7 @@ const Clients = () => {
           transition={{ duration: 1, delay: 0.5 }}
           style={{ marginTop: '6rem', textAlign: 'center' }}
         >
-          <div className="glass-panel" style={{ maxWidth: '800px', margin: '0 auto', padding: '3rem' }}>
+          <div className="glass-panel" style={{ maxWidth: '800px', margin: '0 auto', padding: 'clamp(1.25rem, 5vw, 3rem)' }}>
             <div style={{ fontSize: '3rem', color: 'var(--accent)', marginBottom: '1rem' }}>"</div>
             <p style={{ fontSize: '1.5rem', fontStyle: 'italic', marginBottom: '2rem' }}>
               "Aafin delivered exactly what we needed. The website is stunning, and the new ad campaigns have boosted our leads by 200%. Highly recommended professional."

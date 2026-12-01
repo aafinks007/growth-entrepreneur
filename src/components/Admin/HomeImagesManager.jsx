@@ -191,7 +191,7 @@ const HomeImagesManager = () => {
             Choose where this image should take visitors when they click on it from the Home Page. Leave blank for no link.
           </p>
           <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', alignItems: 'flex-end' }}>
-            <div style={{ flex: 1, minWidth: '250px' }}>
+            <div style={{ flex: 1, minWidth: 'min(250px, 100%)' }}>
               <label style={{ display: 'block', marginBottom: '0.5rem' }}>Select Destination / Link</label>
               <select 
                 value={currentEditItem.link_url} 

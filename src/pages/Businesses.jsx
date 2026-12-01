@@ -48,7 +48,7 @@ const Businesses = () => {
         ) : (
           <div style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(200px, 100%), 1fr))',
             gap: '2rem',
             maxWidth: '900px',
             margin: '0 auto 4rem auto'
@@ -106,6 +106,8 @@ const Businesses = () => {
                         <img 
                           src={business.logo_url} 
                           alt={business.name} 
+                          loading="lazy"
+                          decoding="async"
                           style={{ width: '100%', height: '100%', objectFit: 'contain' }} 
                         />
                       </div>
@@ -121,7 +123,7 @@ const Businesses = () => {
           </div>
         )}
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '2rem', marginBottom: '4rem' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(300px, 100%), 1fr))', gap: '2rem', marginBottom: '4rem' }}>
           <motion.div
             className="glass-panel"
             initial={{ opacity: 0, x: -30 }}
@@ -164,12 +166,12 @@ const Businesses = () => {
             background: 'linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(23, 23, 23, 0.8))',
             border: '1px solid var(--accent)',
             borderRadius: '24px',
-            padding: '4rem 2rem',
+            padding: 'clamp(2rem, 8vw, 4rem) clamp(1.25rem, 5vw, 2rem)',
             textAlign: 'center',
             boxShadow: '0 10px 40px rgba(59, 130, 246, 0.15)'
           }}
         >
-          <h2 style={{ fontSize: '2.5rem', marginBottom: '1.5rem' }}>Interested in Collaborating?</h2>
+          <h2 style={{ fontSize: 'clamp(1.75rem, 6vw, 2.5rem)', marginBottom: '1.5rem' }}>Interested in Collaborating?</h2>
           <p style={{ color: 'var(--text-secondary)', fontSize: '1.1rem', marginBottom: '2.5rem', maxWidth: '600px', margin: '0 auto 2.5rem auto' }}>
             Whether you have a project in mind, need a white-label partner, or want to discuss a joint venture, 
             I'd love to hear from you. Let's build something great together.

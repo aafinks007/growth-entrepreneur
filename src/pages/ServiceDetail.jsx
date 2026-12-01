@@ -25,7 +25,7 @@ const ServiceDetail = () => {
             Back to Services
           </Link>
           
-          <h1 style={{ marginBottom: '1rem', color: 'var(--accent)', fontSize: '3rem' }}>{service.name}</h1>
+          <h1 style={{ marginBottom: '1rem', color: 'var(--accent)', fontSize: 'clamp(2rem, 8vw, 3rem)' }}>{service.name}</h1>
           <p style={{ color: 'var(--text-secondary)', fontSize: '1.2rem', marginBottom: '3rem' }}>
             {service.category}
           </p>
@@ -36,14 +36,14 @@ const ServiceDetail = () => {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.2 }}
-          style={{ maxWidth: '800px', margin: '0 auto', padding: '3rem', textAlign: 'left' }}
+          style={{ maxWidth: '800px', margin: '0 auto', padding: 'clamp(1.25rem, 5vw, 3rem)', textAlign: 'left' }}
         >
           <h2 style={{ fontSize: '2rem', marginBottom: '1.5rem' }}>Overview</h2>
           <p style={{ color: 'var(--text-primary)', fontSize: '1.1rem', lineHeight: '1.8', marginBottom: '3rem' }}>
             {service.description}
           </p>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '3rem' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(300px, 100%), 1fr))', gap: 'clamp(1.5rem, 5vw, 3rem)' }}>
             <div>
               <h3 style={{ fontSize: '1.5rem', marginBottom: '1.5rem', color: 'var(--accent)' }}>Key Features</h3>
               <ul style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>

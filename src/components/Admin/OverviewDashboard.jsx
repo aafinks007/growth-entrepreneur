@@ -72,7 +72,7 @@ const OverviewDashboard = ({ setActiveTab }) => {
       <h2 style={{ fontSize: '1.8rem', marginBottom: '0.5rem', color: '#fff' }}>Welcome back, Admin</h2>
       <p style={{ color: '#888', marginBottom: '2.5rem' }}>Here is what is happening with your portfolio today.</p>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '1.5rem' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(240px, 100%), 1fr))', gap: '1.5rem' }}>
         <StatCard 
           title="Total Projects" 
           count={stats.projects} 
