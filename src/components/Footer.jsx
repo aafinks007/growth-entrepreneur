@@ -12,7 +12,7 @@ const Footer = () => {
         >
           <div style={{ flex: '1', minWidth: '250px' }}>
             <Link to="/" className="logo" style={{ display: 'inline-block', marginBottom: '1rem' }}>
-              <img src="/aafin logo.jpg.png" alt="Aafin K S Logo" style={{ height: '60px', display: 'block', borderRadius: '8px' }} />
+              <img src="/aafin-logo.webp" alt="Aafin K S Logo" className="footer-logo" width="60" height="60" loading="lazy" decoding="async" />
             </Link>
             <p style={{ color: 'var(--text-secondary)' }}>
               Elevating brands through data-driven AI digital marketing strategies.

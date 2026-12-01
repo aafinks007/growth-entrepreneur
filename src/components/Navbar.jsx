@@ -37,12 +37,14 @@ const Navbar = () => {
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.5 }}
           >
-            <img src="/aafin logo.jpg.png" alt="Aafin K S Logo" style={{ height: '80px', display: 'block', borderRadius: '8px' }} />
+            <img src="/aafin-logo.webp" alt="Aafin K S Logo" className="nav-logo" width="80" height="80" fetchPriority="high" decoding="async" />
           </motion.div>
         </Link>
         
         <button 
           className="mobile-menu-btn"
+          aria-label="Toggle menu"
+          aria-expanded={isMobileMenuOpen}
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
         >
           {isMobileMenuOpen ? <X size={30} /> : <Menu size={30} />}
