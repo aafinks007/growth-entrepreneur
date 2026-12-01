@@ -174,6 +174,13 @@ export async function POST(req) {
     return json({ reply: responseText });
   } catch (error) {
     console.error('Error generating AI response:', error);
-    return json({ error: 'AI is temporarily unavailable' }, 500);
+    // Short reason code (no secrets) to make problems easy to diagnose
+    const msg = String(error?.message || '');
+    const code = /API key not valid|API_KEY_INVALID|PERMISSION_DENIED|\[40[13]/i.test(msg) ? 'invalid_api_key'
+      : /\[429|quota|RESOURCE_EXHAUSTED/i.test(msg) ? 'quota_exceeded'
+      : /\[404|not found/i.test(msg) ? 'model_not_found'
+      : /\[503|overloaded|UNAVAILABLE/i.test(msg) ? 'model_busy'
+      : 'unknown';
+    return json({ error: 'AI is temporarily unavailable', code }, 500);
   }
 }
