@@ -1,8 +1,24 @@
 import { motion, useMotionValue, useTransform, animate } from 'framer-motion';
 import { Link, useNavigate } from 'react-router-dom';
-import { useState, useEffect } from 'react';
-import NetworkBackground from '../components/NetworkBackground';
+import { useState, useEffect, lazy, Suspense } from 'react';
 import { supabase } from '../supabaseClient';
+
+const NetworkBackground = lazy(() => import('../components/NetworkBackground'));
+
+// Only load the heavy WebGL background on larger screens, after the page is idle
+const useShow3D = () => {
+  const [show, setShow] = useState(false);
+  useEffect(() => {
+    const ok = window.matchMedia('(min-width: 900px)').matches &&
+      !window.matchMedia('(prefers-reduced-motion: reduce)').matches &&
+      !(navigator.connection && navigator.connection.saveData);
+    if (!ok) return;
+    const run = () => setShow(true);
+    const id = 'requestIdleCallback' in window ? window.requestIdleCallback(run, { timeout: 2500 }) : setTimeout(run, 1500);
+    return () => ('cancelIdleCallback' in window ? window.cancelIdleCallback(id) : clearTimeout(id));
+  }, []);
+  return show;
+};
 
 // Custom Counter Component
 const AnimatedCounter = ({ from, to, duration = 2 }) => {
@@ -41,6 +57,7 @@ const Home = () => {
   const [homeImages, setHomeImages] = useState([]);
   const [loading, setLoading] = useState(true);
   const [selectedImage, setSelectedImage] = useState(null); // For Lightbox
+  const show3D = useShow3D();
 
   useEffect(() => {
     const fetchData = async () => {
@@ -114,7 +131,7 @@ const Home = () => {
       )}
 
       {/* Animated Digital Background */}
-      <NetworkBackground />
+      {show3D && <Suspense fallback={null}><NetworkBackground /></Suspense>}
 
       <section className="hero" style={{ minHeight: 'auto', padding: '4rem 0', position: 'relative', zIndex: 10 }}>
         <div className="container">
@@ -169,6 +186,8 @@ const Home = () => {
                     <img 
                       src={profile.photo_url} 
                       alt="Aafin K S"
+                      fetchPriority="high"
+                      decoding="async"
                       style={{ width: '100%', height: '100%', objectFit: 'cover' }} 
                     />
                   )}
@@ -422,6 +441,8 @@ const GallerySection = ({ homeImages, setSelectedImage, navigate }) => {
                 <img 
                   src={img.image_url} 
                   alt="Gallery" 
+                  loading="lazy"
+                  decoding="async"
                   style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                 />
                 {img.link_url && (
