@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { supabase } from '../../supabaseClient';
+import { getSetting, setSetting } from '../../lib/siteSettings';
 import ProjectsManager from '../../components/Admin/ProjectsManager';
 import ClientsManager from '../../components/Admin/ClientsManager';
 import BusinessesManager from '../../components/Admin/BusinessesManager';
@@ -15,6 +16,7 @@ const AdminDashboard = () => {
   const [loading, setLoading] = useState(true);
   const [activeTab, setActiveTab] = useState('overview');
   const [showBusinesses, setShowBusinesses] = useState(true);
+  const [showClients, setShowClients] = useState(true);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -26,16 +28,24 @@ const AdminDashboard = () => {
         setSession(session);
       }
       
-      const { data } = await supabase.from('settings').select('value').eq('key', 'show_businesses').single();
-      if (data) {
-        setShowBusinesses(data.value);
-      }
+      setShowBusinesses((await getSetting('show_businesses', true)) !== false);
+      setShowClients((await getSetting('show_clients', true)) !== false);
 
       setLoading(false);
     };
 
     checkSession();
   }, [navigate]);
+
+  // Keep the sidebar eye icons in sync with the ON/OFF switches inside each section
+  useEffect(() => {
+    const sync = (e) => {
+      if (e.detail?.key === 'show_clients') setShowClients(e.detail.value);
+      if (e.detail?.key === 'show_businesses') setShowBusinesses(e.detail.value);
+    };
+    window.addEventListener('site-setting', sync);
+    return () => window.removeEventListener('site-setting', sync);
+  }, []);
 
   const handleLogout = async () => {
     await supabase.auth.signOut();
@@ -46,7 +56,14 @@ const AdminDashboard = () => {
     e.stopPropagation(); // prevent clicking the tab
     const newValue = !showBusinesses;
     setShowBusinesses(newValue);
-    await supabase.from('settings').update({ value: newValue }).eq('key', 'show_businesses');
+    try { await setSetting('show_businesses', newValue); window.dispatchEvent(new CustomEvent('site-setting', { detail: { key: 'show_businesses', value: newValue } })); } catch (err) { setShowBusinesses(!newValue); alert('Could not save: ' + err.message); }
+  };
+
+  const toggleClientsVisibility = async (e) => {
+    e.stopPropagation();
+    const newValue = !showClients;
+    setShowClients(newValue);
+    try { await setSetting('show_clients', newValue); window.dispatchEvent(new CustomEvent('site-setting', { detail: { key: 'show_clients', value: newValue } })); } catch (err) { setShowClients(!newValue); alert('Could not save: ' + err.message); }
   };
 
   if (loading) return <div style={{ paddingTop: '140px', textAlign: 'center', color: 'var(--accent)' }}>Loading Secure Portal...</div>;
@@ -141,21 +158,44 @@ const AdminDashboard = () => {
           >
             Manage Categories
           </button>
-          <button 
-            onClick={() => setActiveTab('clients')}
-            style={{
-              background: activeTab === 'clients' ? 'rgba(255,255,255,0.1)' : 'transparent',
-              border: 'none',
-              padding: '1rem',
-              color: '#fff',
-              textAlign: 'left',
-              borderRadius: '8px',
-              cursor: 'pointer',
-              transition: 'background 0.3s'
-            }}
-          >
-            Manage Clients
-          </button>
+          <div style={{ display: 'flex', alignItems: 'center' }}>
+            <button 
+              onClick={() => setActiveTab('clients')}
+              style={{
+                flex: 1,
+                background: activeTab === 'clients' ? 'rgba(255,255,255,0.1)' : 'transparent',
+                border: 'none',
+                padding: '1rem',
+                color: '#fff',
+                textAlign: 'left',
+                borderRadius: '8px',
+                cursor: 'pointer',
+                transition: 'background 0.3s'
+              }}
+            >
+              Manage Clients
+            </button>
+            <button
+              onClick={toggleClientsVisibility}
+              title={showClients ? "Clients visible on website (click to hide)" : "Clients hidden from website (click to show)"}
+              aria-label={showClients ? 'Hide clients from website' : 'Show clients on website'}
+              style={{ background: 'transparent', border: 'none', cursor: 'pointer', color: showClients ? '#34c759' : '#ff3b30', padding: '0.5rem' }}
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                {showClients ? (
+                  <>
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                  </>
+                ) : (
+                  <>
+                    <path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19m-6.72-1.07a3 3 0 11-4.24-4.24"></path>
+                    <line x1="1" y1="1" x2="23" y2="23"></line>
+                  </>
+                )}
+              </svg>
+            </button>
+          </div>
           <div style={{ display: 'flex', alignItems: 'center' }}>
             <button 
               onClick={() => setActiveTab('businesses')}

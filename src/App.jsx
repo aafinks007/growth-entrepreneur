@@ -1,14 +1,15 @@
 import { lazy, Suspense, useState, useEffect } from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate, useParams } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import Home from './pages/Home';
 import ScrollToTop from './components/ScrollToTop';
+import SettingGate from './components/SettingGate';
 import { getSetting } from './lib/siteSettings';
 
 // Route-level code splitting: each page loads only when visited
-const Services = lazy(() => import('./pages/Services'));
-const ServiceDetail = lazy(() => import('./pages/ServiceDetail'));
+const Skills = lazy(() => import('./pages/Services'));
+const SkillDetail = lazy(() => import('./pages/ServiceDetail'));
 const Projects = lazy(() => import('./pages/Projects'));
 const ProjectCategory = lazy(() => import('./pages/ProjectCategory'));
 const Clients = lazy(() => import('./pages/Clients'));
@@ -44,6 +45,9 @@ const useAIEnabled = (idle) => {
   return enabled;
 };
 
+// Old /services links keep working
+const OldServiceRedirect = () => <Navigate to={`/skills/${useParams().slug}`} replace />;
+
 const PageLoader = () => (
   <div style={{ paddingTop: '140px', minHeight: '60vh', textAlign: 'center', color: 'var(--accent)' }}>Loading...</div>
 );
@@ -64,14 +68,16 @@ function App() {
         <Suspense fallback={<PageLoader />}>
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/services" element={<Services />} />
-          <Route path="/services/:slug" element={<ServiceDetail />} />
+          <Route path="/skills" element={<Skills />} />
+          <Route path="/skills/:slug" element={<SkillDetail />} />
+          <Route path="/services" element={<Navigate to="/skills" replace />} />
+          <Route path="/services/:slug" element={<OldServiceRedirect />} />
           <Route path="/projects" element={<Projects />} />
           <Route path="/projects/:slug" element={<ProjectCategory />} />
-          <Route path="/clients" element={<Clients />} />
-          <Route path="/clients/:id" element={<ClientDetail />} />
-          <Route path="/businesses" element={<Businesses />} />
-          <Route path="/businesses/:id" element={<BusinessDetail />} />
+          <Route path="/clients" element={<SettingGate settingKey="show_clients"><Clients /></SettingGate>} />
+          <Route path="/clients/:id" element={<SettingGate settingKey="show_clients"><ClientDetail /></SettingGate>} />
+          <Route path="/businesses" element={<SettingGate settingKey="show_businesses"><Businesses /></SettingGate>} />
+          <Route path="/businesses/:id" element={<SettingGate settingKey="show_businesses"><BusinessDetail /></SettingGate>} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/admin" element={<AdminLogin />} />
           <Route path="/admin/dashboard" element={<AdminDashboard />} />

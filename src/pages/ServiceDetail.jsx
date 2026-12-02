@@ -1,18 +1,18 @@
 import { useParams, Link, Navigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import servicesDetails from '../data/servicesDetails.json';
+import skills from '../data/servicesDetails.json';
 
-const ServiceDetail = () => {
+const SkillDetail = () => {
   const { slug } = useParams();
   
-  const service = servicesDetails.find(s => s.slug === slug);
+  const service = skills.find(s => s.slug === slug);
 
   if (!service) {
-    return <Navigate to="/services" replace />;
+    return <Navigate to="/skills" replace />;
   }
 
   return (
-    <div style={{ paddingTop: '140px', minHeight: '80vh' }}>
+    <div style={{ paddingTop: 'clamp(110px, 18vw, 140px)', minHeight: '80vh' }}>
       <section className="container">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -20,9 +20,9 @@ const ServiceDetail = () => {
           transition={{ duration: 0.6 }}
           style={{ maxWidth: '800px', margin: '0 auto', textAlign: 'center' }}
         >
-          <Link to="/services" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', color: 'var(--text-secondary)', marginBottom: '2rem', transition: 'color 0.3s' }}>
+          <Link to="/skills" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', color: 'var(--text-secondary)', marginBottom: '2rem', transition: 'color 0.3s' }}>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M19 12H5"></path><polyline points="12 19 5 12 12 5"></polyline></svg>
-            Back to Services
+            Back to Skills
           </Link>
           
           <h1 style={{ marginBottom: '1rem', color: 'var(--accent)', fontSize: 'clamp(2rem, 8vw, 3rem)' }}>{service.name}</h1>
@@ -38,14 +38,14 @@ const ServiceDetail = () => {
           transition={{ duration: 0.6, delay: 0.2 }}
           style={{ maxWidth: '800px', margin: '0 auto', padding: 'clamp(1.25rem, 5vw, 3rem)', textAlign: 'left' }}
         >
-          <h2 style={{ fontSize: '2rem', marginBottom: '1.5rem' }}>Overview</h2>
+          <h2 style={{ fontSize: 'clamp(1.5rem, 5vw, 2rem)', marginBottom: '1.5rem' }}>Overview</h2>
           <p style={{ color: 'var(--text-primary)', fontSize: '1.1rem', lineHeight: '1.8', marginBottom: '3rem' }}>
             {service.description}
           </p>
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(300px, 100%), 1fr))', gap: 'clamp(1.5rem, 5vw, 3rem)' }}>
             <div>
-              <h3 style={{ fontSize: '1.5rem', marginBottom: '1.5rem', color: 'var(--accent)' }}>Key Features</h3>
+              <h3 style={{ fontSize: 'clamp(1.25rem, 4vw, 1.5rem)', marginBottom: '1.25rem', color: 'var(--accent)' }}>What I Do</h3>
               <ul style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
                 {service.features.map((feature, idx) => (
                   <li key={idx} style={{ display: 'flex', alignItems: 'flex-start', gap: '0.8rem', color: 'var(--text-secondary)' }}>
@@ -57,7 +57,7 @@ const ServiceDetail = () => {
             </div>
 
             <div>
-              <h3 style={{ fontSize: '1.5rem', marginBottom: '1.5rem', color: 'var(--accent)' }}>Benefits</h3>
+              <h3 style={{ fontSize: 'clamp(1.25rem, 4vw, 1.5rem)', marginBottom: '1.25rem', color: 'var(--accent)' }}>Results I Deliver</h3>
               <p style={{ color: 'var(--text-secondary)', fontSize: '1.1rem', lineHeight: '1.8' }}>
                 {service.benefits}
               </p>
@@ -76,4 +76,4 @@ const ServiceDetail = () => {
   );
 };
 
-export default ServiceDetail;
+export default SkillDetail;

@@ -282,8 +282,8 @@ const Home = () => {
                   transition={{ delay: 1.2, duration: 0.8 }}
                   style={{ marginTop: '3rem', display: 'flex', gap: '1rem', flexWrap: 'wrap' }}
                 >
-                  <Link to="/services" className="btn btn-primary" style={{ background: 'var(--accent)', color: '#fff' }}>
-                    View Services
+                  <Link to="/skills" className="btn btn-primary" style={{ background: 'var(--accent)', color: '#fff' }}>
+                    View Skills
                   </Link>
                   <Link to="/contact" className="btn btn-primary" style={{ background: 'rgba(255,255,255,0.1)', color: '#fff', border: '1px solid rgba(255,255,255,0.2)' }}>
                     Contact Me

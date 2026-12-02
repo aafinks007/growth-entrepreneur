@@ -3,6 +3,8 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Search, X } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { supabase } from '../supabaseClient';
+import { getSetting } from '../lib/siteSettings';
+import skillsData from '../data/servicesDetails.json';
 
 const GlobalSearch = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -11,9 +13,16 @@ const GlobalSearch = () => {
     projects: [],
     categories: [],
     clients: [],
-    businesses: []
+    businesses: [],
+    skills: []
   });
   const [loading, setLoading] = useState(false);
+  const [visible, setVisible] = useState({ clients: true, businesses: true });
+
+  useEffect(() => {
+    Promise.all([getSetting('show_clients', true), getSetting('show_businesses', true)])
+      .then(([c, b]) => setVisible({ clients: c !== false, businesses: b !== false }));
+  }, []);
 
   // Prevent scrolling when modal is open
   useEffect(() => {
@@ -30,7 +39,7 @@ const GlobalSearch = () => {
   useEffect(() => {
     const fetchResults = async () => {
       if (!query.trim()) {
-        setResults({ projects: [], categories: [], clients: [], businesses: [] });
+        setResults({ projects: [], categories: [], clients: [], businesses: [], skills: [] });
         return;
       }
 
@@ -46,7 +55,7 @@ const GlobalSearch = () => {
           .eq('is_visible', true)
           .limit(5);
 
-        // Fetch Categories (Services)
+        // Fetch project categories
         const { data: categoriesData } = await supabase
           .from('project_categories')
           .select('id, title, slug, image')
@@ -70,11 +79,13 @@ const GlobalSearch = () => {
           .eq('is_visible', true)
           .limit(5);
 
+        const q = query.trim().toLowerCase();
         setResults({
           projects: projectsData || [],
           categories: categoriesData || [],
-          clients: clientsData || [],
-          businesses: businessesData || []
+          clients: visible.clients ? (clientsData || []) : [],
+          businesses: visible.businesses ? (businessesData || []) : [],
+          skills: skillsData.filter((s) => `${s.name} ${s.category}`.toLowerCase().includes(q)).slice(0, 5)
         });
       } catch (error) {
         console.error("Search error:", error);
@@ -89,7 +100,7 @@ const GlobalSearch = () => {
     }, 300);
 
     return () => clearTimeout(timeoutId);
-  }, [query]);
+  }, [query, visible]);
 
   const hasResults = Object.values(results).some(arr => arr.length > 0);
 
@@ -132,7 +143,7 @@ const GlobalSearch = () => {
                 <input 
                   autoFocus
                   type="text"
-                  placeholder="Search projects, clients, services..."
+                  placeholder="Search skills, projects..."
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   style={{
@@ -177,10 +188,31 @@ const GlobalSearch = () => {
                 {query.trim() && !loading && hasResults && (
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
                     
-                    {/* Services/Categories */}
+                    {/* Skills */}
+                    {results.skills.length > 0 && (
+                      <div>
+                        <h3 style={{ color: 'var(--accent)', marginBottom: '1rem', fontSize: '1rem', textTransform: 'uppercase', letterSpacing: '1px' }}>Skills</h3>
+                        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+                          {results.skills.map(skill => (
+                            <Link
+                              to={`/skills/${skill.slug}`}
+                              key={skill.slug}
+                              onClick={() => setIsOpen(false)}
+                              style={{ display: 'flex', flexDirection: 'column', gap: '0.2rem', padding: '1rem', background: 'rgba(255,255,255,0.03)', borderRadius: '12px' }}
+                              className="search-result-item"
+                            >
+                              <div style={{ fontSize: '1.1rem', fontWeight: '500' }}>{skill.name}</div>
+                              <div style={{ fontSize: '0.9rem', color: 'var(--text-secondary)' }}>{skill.category}</div>
+                            </Link>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+
+                    {/* Categories */}
                     {results.categories.length > 0 && (
                       <div>
-                        <h3 style={{ color: 'var(--accent)', marginBottom: '1rem', fontSize: '1rem', textTransform: 'uppercase', letterSpacing: '1px' }}>Services / Categories</h3>
+                        <h3 style={{ color: 'var(--accent)', marginBottom: '1rem', fontSize: '1rem', textTransform: 'uppercase', letterSpacing: '1px' }}>Project Categories</h3>
                         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
                           {results.categories.map(cat => (
                             <Link 

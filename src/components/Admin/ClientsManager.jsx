@@ -3,6 +3,7 @@ import { supabase } from '../../supabaseClient';
 import { DndContext, closestCenter, KeyboardSensor, PointerSensor, useSensor, useSensors } from '@dnd-kit/core';
 import { arrayMove, SortableContext, sortableKeyboardCoordinates, verticalListSortingStrategy } from '@dnd-kit/sortable';
 import { SortableRow } from './SortableRow';
+import VisibilityToggle from './VisibilityToggle';
 
 const ClientsManager = () => {
   const [clients, setClients] = useState([]);
@@ -178,9 +179,15 @@ const ClientsManager = () => {
 
   return (
     <div>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem' }}>
+      <VisibilityToggle
+        settingKey="show_clients"
+        title="Show Clients on website"
+        onText="Clients page and menu link are visible to visitors."
+        offText="Hidden: the Clients page and menu link are removed from the website."
+      />
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem', marginBottom: '2rem' }}>
         <h2>Manage Clients</h2>
-        <div style={{ display: 'flex', gap: '1rem' }}>
+        <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
           <label style={{ background: 'var(--accent)', color: '#000', padding: '0.5rem 1rem', borderRadius: '4px', cursor: uploading ? 'not-allowed' : 'pointer', fontWeight: 'bold', display: 'flex', alignItems: 'center' }}>
             {uploading ? 'Uploading...' : 'Bulk Upload'}
             <input type="file" accept="image/*" multiple onChange={handleBulkUpload} disabled={uploading} style={{ display: 'none' }} />

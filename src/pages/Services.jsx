@@ -1,86 +1,57 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
+import { ChevronRight } from 'lucide-react';
+import skills from '../data/servicesDetails.json';
 
-const servicesList = [
-  {
-    category: "Websites",
-    items: [
-      { name: "Invitation Website", slug: "invitation-website" },
-      { name: "Portfolio Website", slug: "portfolio-website" },
-      { name: "Standard Business Site", slug: "standard-business-site" },
-      { name: "Ecommerce Platform", slug: "ecommerce-platform" },
-      { name: "AI Agents", slug: "ai-agents" }
-    ],
-    icon: "🌐"
-  },
-  {
-    category: "Advertising",
-    items: [
-      { name: "Meta Ads (FB & IG)", slug: "meta-ads" },
-      { name: "Google Ads", slug: "google-ads" },
-      { name: "Tiktok Ads", slug: "tiktok-ads" },
-      { name: "Snapchat Ads", slug: "snapchat-ads" }
-    ],
-    icon: "📈"
-  },
-  {
-    category: "SEO",
-    items: [
-      { name: "On-page Optimization", slug: "on-page-optimization" },
-      { name: "Off-page Optimization", slug: "off-page-optimization" },
-      { name: "Blogs Writing", slug: "blogs-writing" },
-      { name: "Google My Business", slug: "google-my-business" }
-    ],
-    icon: "🔍"
-  },
-  {
-    category: "Branding & Media",
-    items: [
-      { name: "Content Creation", slug: "content-creation" },
-      { name: "Influencer Marketing", slug: "influencer-marketing" },
-      { name: "Social Media Management", slug: "social-media-management" },
-      { name: "Posters & Reels", slug: "posters-and-reels" },
-      { name: "Professional Photography", slug: "professional-photography" },
-      { name: "Cinematic Videography", slug: "cinematic-videography" }
-    ],
-    icon: "🎬"
-  }
-];
+const ICONS = {
+  'Web Development & AI': '🌐',
+  'Performance Marketing': '📈',
+  SEO: '🔍',
+  'Content & Branding': '🎬',
+};
 
-const Services = () => {
+// Group skills by category, keeping the order they appear in the data file
+const groups = skills.reduce((acc, s) => {
+  (acc[s.category] = acc[s.category] || []).push(s);
+  return acc;
+}, {});
+
+const Skills = () => {
   return (
-    <div style={{ paddingTop: '140px' }}>
+    <div style={{ paddingTop: 'clamp(110px, 18vw, 140px)' }}>
       <section className="container">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
-          style={{ textAlign: 'center', marginBottom: '4rem' }}
+          style={{ textAlign: 'center', marginBottom: 'clamp(2rem, 6vw, 4rem)' }}
         >
-          <h1 style={{ marginBottom: '1rem' }}>My Services</h1>
-          <p style={{ color: 'var(--text-secondary)', fontSize: '1.2rem', maxWidth: '600px', margin: '0 auto' }}>
-            Comprehensive digital services tailored for your brand's growth and success. 
-            All services are professionally managed with transparent pricing.
+          <h1 style={{ marginBottom: '1rem' }}>My Skills</h1>
+          <p style={{ color: 'var(--text-secondary)', fontSize: 'clamp(1rem, 3.5vw, 1.2rem)', maxWidth: '640px', margin: '0 auto' }}>
+            Hands-on expertise across digital marketing, web development, SEO and content, built through years of real
+            campaigns and projects for brands in Qatar and the GCC. Tap any skill to see what I do and the results it delivers.
           </p>
         </motion.div>
 
         <div className="services-grid">
-          {servicesList.map((service, index) => (
+          {Object.entries(groups).map(([category, items], index) => (
             <motion.div
-              key={service.category}
+              key={category}
               className="glass-panel"
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: index * 0.1 }}
             >
-              <div style={{ fontSize: '3rem', marginBottom: '1rem' }}>{service.icon}</div>
-              <h3 style={{ marginBottom: '1.5rem', color: 'var(--accent)' }}>{service.category}</h3>
-              <ul style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-                {service.items.map((item, i) => (
-                  <li key={i} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid rgba(255,255,255,0.1)', paddingBottom: '0.5rem' }}>
-                    <span style={{ color: 'var(--text-primary)' }}>{item.name}</span>
-                    <Link to={`/services/${item.slug}`} className="btn btn-primary" style={{ padding: '0.3rem 1rem', fontSize: '0.8rem' }}>View</Link>
+              <div style={{ fontSize: '2.5rem', marginBottom: '0.75rem' }}>{ICONS[category] || '⭐'}</div>
+              <h3 style={{ marginBottom: '1rem', color: 'var(--accent)' }}>{category}</h3>
+              <ul className="skill-list">
+                {items.map((item) => (
+                  <li key={item.slug}>
+                    <Link to={`/skills/${item.slug}`} className="skill-link">
+                      <span>{item.name}</span>
+                      <ChevronRight size={18} aria-hidden="true" />
+                    </Link>
                   </li>
                 ))}
               </ul>
@@ -92,4 +63,4 @@ const Services = () => {
   );
 };
 
-export default Services;
+export default Skills;

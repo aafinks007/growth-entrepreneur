@@ -1,9 +1,9 @@
 [
   {
     "slug": "invitation-website",
-    "name": "Invitation Website",
-    "category": "Websites",
-    "description": "Make a lasting impression with a beautifully crafted, custom invitation website. Perfect for weddings, corporate events, and special celebrations, our invitation websites are designed to provide a seamless RSVP experience while capturing the essence of your event.",
+    "name": "Event & Invitation Websites",
+    "category": "Web Development & AI",
+    "description": "I design and build custom invitation websites for weddings, corporate events and celebrations, with a smooth RSVP flow, event details and photo galleries that work perfectly on mobile.",
     "features": [
       "Custom Design tailored to your event theme",
       "Interactive RSVP Forms",
@@ -11,13 +11,13 @@
       "Photo Galleries",
       "Mobile-friendly and Responsive"
     ],
-    "benefits": "Reduce paper waste, easily track attendees, and give your guests a modern, premium experience."
+    "benefits": "Hosts get a modern, paperless invite with live attendee tracking, and guests get a premium experience."
   },
   {
     "slug": "portfolio-website",
-    "name": "Portfolio Website",
-    "category": "Websites",
-    "description": "Showcase your work and professional achievements with a sleek and modern portfolio website. Designed specifically for creatives, freelancers, and professionals who want to stand out and attract high-value clients.",
+    "name": "Portfolio Websites",
+    "category": "Web Development & AI",
+    "description": "I build fast, modern portfolio websites for creatives and professionals, including this one: clean design, project galleries, an admin panel to update content, and strong mobile performance.",
     "features": [
       "Dynamic project galleries",
       "About Me & Resume sections",
@@ -25,13 +25,13 @@
       "Contact Forms & Social Links",
       "SEO optimized for personal branding"
     ],
-    "benefits": "Build trust, demonstrate your expertise visually, and make it easy for potential clients or employers to contact you."
+    "benefits": "A portfolio that builds trust, shows work visually and makes it easy for clients or employers to get in touch."
   },
   {
     "slug": "standard-business-site",
-    "name": "Standard Business Site",
-    "category": "Websites",
-    "description": "Establish a strong online presence for your company with a professional business website. We build fast, secure, and easily navigable websites that effectively communicate your brand's value proposition to your target audience.",
+    "name": "Business Websites",
+    "category": "Web Development & AI",
+    "description": "I plan, design and develop fast, secure business websites that explain a brand's value clearly, using React, Vite and modern hosting such as Vercel, with SEO built in from the start.",
     "features": [
       "Home, About, Services, and Contact pages",
       "Fast loading speeds and secure hosting setup",
@@ -39,13 +39,13 @@
       "Lead generation forms",
       "Mobile Responsive Design"
     ],
-    "benefits": "Increase your brand's credibility, capture leads 24/7, and provide essential information to your customers."
+    "benefits": "More credibility, leads captured around the clock, and a site the team can update without a developer."
   },
   {
     "slug": "ecommerce-platform",
-    "name": "Ecommerce Platform",
-    "category": "Websites",
-    "description": "Launch your online store with a robust and scalable ecommerce platform. From product listings to secure checkout, we provide end-to-end solutions to help you sell your products or services online effectively.",
+    "name": "E-commerce Development",
+    "category": "Web Development & AI",
+    "description": "I set up and optimise online stores end to end: product catalogue, secure checkout, payment and WhatsApp ordering, plus the tracking needed to run ads and measure sales.",
     "features": [
       "Secure Payment Gateway Integration",
       "Product Catalog and Inventory Management",
@@ -53,13 +53,13 @@
       "Shopping Cart and Wishlist functionality",
       "Mobile-optimized Checkout process"
     ],
-    "benefits": "Expand your reach globally, automate your sales process, and provide a seamless shopping experience for your customers."
+    "benefits": "A store that converts visitors into customers and gives clear data on what sells."
   },
   {
     "slug": "ai-agents",
-    "name": "AI Agents",
-    "category": "Websites",
-    "description": "Revolutionize your customer support and business operations by integrating advanced AI agents directly into your website. Our custom AI solutions can handle inquiries, book appointments, and assist customers 24/7.",
+    "name": "AI Agents & Chatbots",
+    "category": "Web Development & AI",
+    "description": "I integrate AI agents and chatbots into websites using models like Google Gemini, so they can answer questions, analyse a site's SEO, qualify leads and hand over to WhatsApp, as in the assistant on this site.",
     "features": [
       "24/7 Automated Customer Support",
       "Natural Language Processing for human-like conversations",
@@ -67,13 +67,13 @@
       "Lead qualification and data collection",
       "Seamless handover to human agents when necessary"
     ],
-    "benefits": "Reduce support costs, increase customer satisfaction with instant responses, and automate repetitive tasks."
+    "benefits": "Faster responses for customers, lower support effort and leads captured 24/7."
   },
   {
     "slug": "meta-ads",
     "name": "Meta Ads (FB & IG)",
-    "category": "Advertising",
-    "description": "Maximize your ROI with highly targeted Meta advertising campaigns on Facebook and Instagram. We leverage advanced audience targeting, compelling creatives, and AI-driven optimization to generate high-quality leads and drive sales.",
+    "category": "Performance Marketing",
+    "description": "I plan, launch and optimise Meta (Facebook and Instagram) ad campaigns: audience research, creative testing, pixel and conversion tracking, budget pacing and reporting for clients in Qatar and the GCC.",
     "features": [
       "Comprehensive Audience Research and Targeting",
       "A/B Testing for Ad Creatives and Copy",
@@ -81,13 +81,13 @@
       "Detailed Performance Tracking and Reporting",
       "Budget Optimization for maximum ROI"
     ],
-    "benefits": "Reach your ideal customers where they spend their time, increase brand awareness, and drive measurable conversions."
+    "benefits": "Lower cost per lead, better ROAS and clear reporting on what each riyal of ad spend returns."
   },
   {
     "slug": "google-ads",
     "name": "Google Ads",
-    "category": "Advertising",
-    "description": "Capture high-intent customers exactly when they are searching for your products or services. Our Google Ads management ensures your business appears at the top of search results, driving qualified traffic to your website.",
+    "category": "Performance Marketing",
+    "description": "I manage Google Ads search and Performance Max campaigns, from keyword research and ad copy to conversion tracking and bid optimisation, to bring in buyers with high intent.",
     "features": [
       "In-depth Keyword Research and Selection",
       "Search, Display, and Video (YouTube) Campaigns",
@@ -95,13 +95,13 @@
       "Conversion Tracking Setup",
       "Continuous Bid and Budget Management"
     ],
-    "benefits": "Generate immediate traffic, pay only for clicks (PPC), and target users with high purchasing intent."
+    "benefits": "Qualified traffic from day one, with spend focused on the searches that actually convert."
   },
   {
     "slug": "tiktok-ads",
     "name": "Tiktok Ads",
-    "category": "Advertising",
-    "description": "Tap into the fastest-growing social media platform with engaging TikTok advertising campaigns. We create authentic, trend-driven video ads that resonate with younger demographics and drive explosive brand growth.",
+    "category": "Performance Marketing",
+    "description": "I create and run TikTok ad campaigns with trend-driven, native-style video creatives built for short attention spans.",
     "features": [
       "Trend-based Creative Strategy",
       "In-Feed Ads and TopView Campaigns",
@@ -109,13 +109,13 @@
       "Hashtag Challenges setup",
       "Performance Analytics and Optimization"
     ],
-    "benefits": "Achieve viral reach, engage with Gen Z and Millennial audiences, and build brand authenticity."
+    "benefits": "Fast reach and engagement with younger audiences, at a low cost per view."
   },
   {
     "slug": "snapchat-ads",
     "name": "Snapchat Ads",
-    "category": "Advertising",
-    "description": "Connect with a highly active and engaged audience through immersive Snapchat Ads. Utilizing AR lenses, filters, and story ads, we help your brand create memorable interactive experiences.",
+    "category": "Performance Marketing",
+    "description": "I run Snapchat ad campaigns, including story ads, AR lenses and filters, to reach the highly active Snapchat audience in the Gulf.",
     "features": [
       "Vertical Video Story Ads",
       "Custom AR Lenses and Filters",
@@ -123,13 +123,13 @@
       "App Install and E-commerce Campaigns",
       "Real-time Performance Dashboard"
     ],
-    "benefits": "Drive high engagement rates, leverage augmented reality for brand interaction, and reach a unique demographic."
+    "benefits": "High engagement and interactive brand moments with an audience many competitors ignore."
   },
   {
     "slug": "on-page-optimization",
     "name": "On-page Optimization",
     "category": "SEO",
-    "description": "Enhance your website's visibility on search engines by optimizing individual web pages. We ensure your site's structure, content, and HTML tags are perfectly aligned with best practices to rank higher and earn more relevant traffic.",
+    "description": "I optimise websites page by page: titles, meta descriptions, headings, internal links, schema markup, image alt text, page speed and mobile usability.",
     "features": [
       "Keyword Research and Implementation",
       "Meta Title and Description Optimization",
@@ -137,13 +137,13 @@
       "Image Alt Text and Compression",
       "Internal Linking Strategy"
     ],
-    "benefits": "Improve organic search rankings, enhance user experience, and increase website traffic."
+    "benefits": "Higher organic rankings, a better user experience and more relevant search traffic."
   },
   {
     "slug": "off-page-optimization",
     "name": "Off-page Optimization",
     "category": "SEO",
-    "description": "Build your website's authority and credibility across the internet. Our off-page SEO strategies focus on acquiring high-quality backlinks and establishing your brand as a trusted industry leader.",
+    "description": "I build website authority through quality backlinks, citations, digital PR and brand mentions, following safe, white-hat practices.",
     "features": [
       "High-Quality Link Building",
       "Guest Blogging and Outreach",
@@ -151,13 +151,13 @@
       "Social Media Signals Integration",
       "Competitor Backlink Analysis"
     ],
-    "benefits": "Boost domain authority, increase referral traffic, and achieve long-term ranking stability."
+    "benefits": "Stronger domain authority and rankings that stay stable over the long term."
   },
   {
     "slug": "blogs-writing",
-    "name": "Blogs Writing",
+    "name": "Blog & SEO Writing",
     "category": "SEO",
-    "description": "Fuel your content marketing and SEO efforts with expertly written, engaging blog posts. We create high-quality, keyword-rich articles that educate your audience, answer their questions, and drive organic traffic.",
+    "description": "I research keywords and write SEO-friendly blog articles that answer real customer questions, structured to rank in Google and to be cited by AI search tools.",
     "features": [
       "SEO-Optimized Content Creation",
       "Topic Ideation based on Search Trends",
@@ -165,13 +165,13 @@
       "Formatting for Readability",
       "Integration of Call-to-Actions (CTAs)"
     ],
-    "benefits": "Establish industry authority, keep your website updated for search engines, and generate consistent inbound traffic."
+    "benefits": "Steady inbound traffic and content that positions the brand as an expert."
   },
   {
     "slug": "google-my-business",
-    "name": "Google My Business",
+    "name": "Google Business Profile",
     "category": "SEO",
-    "description": "Dominate local search results and attract nearby customers by optimizing your Google My Business profile. We manage your listing to ensure your business stands out in Google Maps and local search queries.",
+    "description": "I set up and optimise Google Business Profiles: categories, photos, posts, review strategy and local citations, to win the Google Maps and local search results.",
     "features": [
       "Profile Setup and Verification",
       "Accurate Business Information (NAP) consistency",
@@ -179,13 +179,13 @@
       "Regular Post Updates and Offers",
       "Local Citation Building"
     ],
-    "benefits": "Increase foot traffic to your physical location, build local trust, and appear in the coveted 'Local Pack'."
+    "benefits": "More calls, direction requests and walk-in customers from local search."
   },
   {
     "slug": "content-creation",
     "name": "Content Creation",
-    "category": "Branding & Media",
-    "description": "Tell your brand's story through compelling, high-quality content. From engaging copy to striking visuals, we produce creative assets that capture attention and communicate your message effectively across all channels.",
+    "category": "Content & Branding",
+    "description": "I create brand content from copywriting and captions to graphics and short videos, keeping a consistent voice and visual identity across every channel.",
     "features": [
       "Copywriting for Ads, Websites, and Socials",
       "Graphic Design for Digital Assets",
@@ -193,13 +193,13 @@
       "Email Newsletter Content",
       "Brand Voice Development"
     ],
-    "benefits": "Maintain brand consistency, engage your audience emotionally, and drive higher conversion rates."
+    "benefits": "Consistent branding and content that grabs attention and converts."
   },
   {
     "slug": "influencer-marketing",
     "name": "Influencer Marketing",
-    "category": "Branding & Media",
-    "description": "Amplify your brand's reach by partnering with key influencers in your niche. We manage end-to-end influencer campaigns, from identifying the right personalities to tracking the campaign's success.",
+    "category": "Content & Branding",
+    "description": "I run influencer campaigns end to end: finding the right creators, briefing them, managing content approvals and tracking the results.",
     "features": [
       "Influencer Identification and Vetting",
       "Campaign Strategy and Briefing",
@@ -207,13 +207,13 @@
       "Content Review and Approval",
       "ROI and Performance Tracking"
     ],
-    "benefits": "Leverage established trust, reach highly targeted audiences, and generate authentic social proof."
+    "benefits": "Authentic social proof and reach into highly targeted audiences."
   },
   {
     "slug": "social-media-management",
     "name": "Social Media Management",
-    "category": "Branding & Media",
-    "description": "Build a loyal community and maintain an active, professional presence across all major social networks. We handle everything from content calendar creation to community engagement.",
+    "category": "Content & Branding",
+    "description": "I manage social media accounts day to day: content calendars, posting, community management, insights and monthly reporting.",
     "features": [
       "Custom Content Strategy and Calendar",
       "Daily Posting and Scheduling",
@@ -221,13 +221,13 @@
       "Platform-specific Optimization",
       "Monthly Performance Reports"
     ],
-    "benefits": "Save time, ensure consistent brand messaging, and foster strong relationships with your audience."
+    "benefits": "An active, professional brand presence and a growing, engaged community."
   },
   {
     "slug": "posters-and-reels",
     "name": "Posters & Reels",
-    "category": "Branding & Media",
-    "description": "Capture the short-attention-span audience with eye-catching digital posters and highly engaging short-form video content (Reels/Shorts). Designed specifically for virality and high engagement.",
+    "category": "Content & Branding",
+    "description": "I design scroll-stopping posters and edit short-form videos (Reels, Shorts, TikTok) built around hooks, captions and trending formats.",
     "features": [
       "Custom Graphic Design for Promotional Posters",
       "Scripting and Storyboarding for Reels",
@@ -235,13 +235,13 @@
       "Platform-specific Formatting (9:16 ratio)",
       "High-resolution Exports"
     ],
-    "benefits": "Maximize reach on Instagram and TikTok algorithms, stop the scroll, and deliver your message quickly."
+    "benefits": "More reach from the algorithms and messages delivered within seconds."
   },
   {
     "slug": "professional-photography",
     "name": "Professional Photography",
-    "category": "Branding & Media",
-    "description": "Elevate your brand's visual identity with high-resolution, professional photography. Whether it's product shots, corporate headshots, or event coverage, we deliver stunning images that make your brand look premium.",
+    "category": "Content & Branding",
+    "description": "I shoot product, food, corporate and event photography and edit it to a high standard for websites, ads and social media.",
     "features": [
       "Product and E-commerce Photography",
       "Corporate Headshots and Team Photos",
@@ -249,13 +249,13 @@
       "High-end Retouching and Editing",
       "Optimized Formats for Web and Print"
     ],
-    "benefits": "Enhance your website and marketing materials, build trust with professional imagery, and showcase your products beautifully."
+    "benefits": "Premium visuals that build trust and make products look their best."
   },
   {
     "slug": "cinematic-videography",
     "name": "Cinematic Videography",
-    "category": "Branding & Media",
-    "description": "Bring your brand to life with cinematic, high-quality video production. We handle everything from concept to final edit, creating promotional videos, corporate documentaries, and commercials that leave a lasting impact.",
+    "category": "Content & Branding",
+    "description": "I handle video production from concept and shooting to final edit, including promotional videos, brand films and ad creatives.",
     "features": [
       "Concept Development and Scriptwriting",
       "Professional Filming with 4K Cinema Cameras",
@@ -263,6 +263,6 @@
       "Advanced Post-Production and Color Grading",
       "Sound Design and Royalty-Free Music Licensing"
     ],
-    "benefits": "Engage audiences powerfully through storytelling, increase conversion rates on landing pages, and establish a premium brand image."
+    "benefits": "Storytelling that engages audiences and lifts conversion on ads and landing pages."
   }
 ]

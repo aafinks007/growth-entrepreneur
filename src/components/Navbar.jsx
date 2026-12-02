@@ -2,28 +2,24 @@ import { Link, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
-import { supabase } from '../supabaseClient';
+import { getSetting } from '../lib/siteSettings';
 
 const Navbar = () => {
   const location = useLocation();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [showBusinesses, setShowBusinesses] = useState(true);
+  const [showClients, setShowClients] = useState(true);
 
   useEffect(() => {
-    const fetchSettings = async () => {
-      const { data } = await supabase.from('settings').select('value').eq('key', 'show_businesses').single();
-      if (data) {
-        setShowBusinesses(data.value);
-      }
-    };
-    fetchSettings();
+    getSetting('show_businesses', true).then((v) => setShowBusinesses(v !== false));
+    getSetting('show_clients', true).then((v) => setShowClients(v !== false));
   }, []);
 
   const navLinks = [
     { name: 'Home', path: '/' },
-    { name: 'Services', path: '/services' },
+    { name: 'Skills', path: '/skills' },
     { name: 'Projects', path: '/projects' },
-    { name: 'Clients', path: '/clients' },
+    ...(showClients ? [{ name: 'Clients', path: '/clients' }] : []),
     ...(showBusinesses ? [{ name: 'Businesses', path: '/businesses' }] : []),
     { name: 'Contact', path: '/contact' }
   ];
