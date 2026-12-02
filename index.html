@@ -7,10 +7,34 @@
     <meta name="theme-color" content="#0a0a0a" />
     <link rel="preconnect" href="https://cbewypnoboyaknagckpq.supabase.co" crossorigin />
     <link rel="preconnect" href="https://cbewypnoboyaknagckpq.supabase.co" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="preload" as="image" href="/aafin-logo.webp" type="image/webp" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" />
+    <script>
+      // Start the database requests (and the hero photo) right away, in parallel with the app's JavaScript.
+      // src/lib/db.js picks these responses up instead of fetching again.
+      (function () {
+        try {
+          var B = 'https://cbewypnoboyaknagckpq.supabase.co/rest/v1/', K = 'sb_publishable_KbKBwROxnhqUpauBF_CYVQ_NlJG5dov';
+          var P = (window.__prefetch = {});
+          var go = function (path, one) {
+            P[B + path] = fetch(B + path, { headers: { apikey: K, Authorization: 'Bearer ' + K, Accept: one ? 'application/vnd.pgrst.object+json' : 'application/json' } });
+          };
+          go('settings?select=key%2Cvalue');
+          if (location.pathname === '/') {
+            go('profile_info?select=*&id=eq.1', true);
+            go('home_images?select=*&is_visible=eq.true&order=order_index.asc%2Ccreated_at.desc');
+            var cached = JSON.parse(localStorage.getItem('db:' + B + 'profile_info?select=*&id=eq.1') || 'null');
+            var photo = cached && cached.photo_url;
+            if (photo && /\.supabase\.co\/storage\/v1\/object\/public\//.test(photo)) {
+              var e = encodeURIComponent(photo), l = document.createElement('link');
+              l.rel = 'preload'; l.as = 'image'; l.setAttribute('fetchpriority', 'high');
+              l.setAttribute('imagesrcset', '/_vercel/image?url=' + e + '&w=640&q=70 640w, /_vercel/image?url=' + e + '&w=960&q=70 960w');
+              l.setAttribute('imagesizes', '350px');
+              document.head.appendChild(l);
+            }
+          }
+        } catch (err) { /* fall back to normal loading */ }
+      })();
+    </script>
     <title>Aafin K S - Growth Entrepreneur</title>
     <meta name="description" content="AI Digital Marketing Expert helping businesses scale through innovative strategies." />
     <meta property="og:title" content="Aafin K S - Growth Entrepreneur" />

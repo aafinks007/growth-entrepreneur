@@ -47,23 +47,28 @@ export const LazyVideo = ({ src, ...props }) => {
 
 // Div with a background image that is only requested when close to the screen,
 // at the size it is shown (falls back to the original file if the optimized one fails).
-export const LazyBg = ({ image, style, ...props }) => {
+// `tallPosition`: where to focus tall images such as phone screenshots (e.g. 'center 12%' = near the top).
+export const LazyBg = ({ image, style, tallPosition, ...props }) => {
   const ref = useRef(null);
   const near = useNearViewport(ref);
   const [bg, setBg] = useState(null);
+  const [position, setPosition] = useState(null);
   useEffect(() => {
     if (!near || !image) return;
     const url = optimized(image, widthFor(ref.current));
-    if (url === image) { setBg(image); return; }
     const probe = new Image();
-    probe.onload = () => setBg(url);
-    probe.onerror = () => setBg(image);
+    const done = (src) => {
+      if (tallPosition && probe.naturalWidth && probe.naturalHeight / probe.naturalWidth > 1.5) setPosition(tallPosition);
+      setBg(src);
+    };
+    probe.onload = () => done(url);
+    probe.onerror = () => { if (url !== image) { probe.onerror = () => setBg(image); probe.onload = () => done(image); probe.src = image; } else setBg(image); };
     probe.src = url;
-  }, [near, image]);
+  }, [near, image, tallPosition]);
   return (
     <div
       ref={ref}
-      style={{ ...style, backgroundImage: bg ? `url(${bg})` : undefined, backgroundColor: 'rgba(255,255,255,0.04)' }}
+      style={{ ...style, ...(position ? { backgroundPosition: position } : null), backgroundImage: bg ? `url(${bg})` : undefined, backgroundColor: 'rgba(255,255,255,0.04)' }}
       {...props}
     />
   );

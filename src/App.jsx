@@ -41,7 +41,7 @@ const useAIEnabled = (idle) => {
   const [enabled, setEnabled] = useState(false);
   useEffect(() => {
     if (!idle) return;
-    getSetting('show_ai_assistant', true).then((v) => setEnabled(v === true)).catch(() => {});
+    getSetting('show_ai_assistant', false).then((v) => setEnabled(v === true)).catch(() => {});
   }, [idle]);
   return enabled;
 };

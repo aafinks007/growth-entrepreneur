@@ -27,13 +27,16 @@ const writeStored = (url, data) => {
 
 const request = (url, { single, maybe }) => {
   if (memory.has(url)) return memory.get(url);
-  const p = fetch(url, {
+  // Requests already started by the inline script in index.html (see there)
+  const early = typeof window !== 'undefined' && window.__prefetch && window.__prefetch[url];
+  if (early) delete window.__prefetch[url];
+  const p = (early || fetch(url, {
     headers: {
       apikey: SUPABASE_KEY,
       Authorization: `Bearer ${SUPABASE_KEY}`,
       Accept: single || maybe ? 'application/vnd.pgrst.object+json' : 'application/json',
     },
-  })
+  }))
     .then(async (res) => {
       if (res.status === 406 && maybe) return { data: null, error: null };
       const body = await res.json().catch(() => null);

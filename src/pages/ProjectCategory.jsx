@@ -5,6 +5,10 @@ import { LazyVideo, LazyBg } from '../components/LazyMedia';
 import { db as supabase } from '../lib/db';
 import OptImg from '../components/OptImg';
 
+// Social profiles (Instagram etc.) refuse to load inside an iframe, so their cards open the screenshot
+// with a button to the live profile instead.
+const isSocialLink = (url) => /(^|[/.])(instagram|facebook|fb|tiktok|threads|x|twitter|linkedin|youtube|snapchat)\.(com|net|me)\//i.test(url || '');
+
 const ProjectCategory = () => {
   const { slug } = useParams();
   
@@ -139,6 +143,25 @@ const ProjectCategory = () => {
                   style={{ width: '100%', flex: 1, border: 'none' }}
                 />
               </div>
+            ) : selectedMedia.link ? (
+              <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1rem', maxWidth: '95%', maxHeight: '95%' }}>
+                <OptImg 
+                  src={selectedMedia.url} 
+                  width={1280}
+                  loading="eager"
+                  alt="Profile screenshot" 
+                  style={{ maxWidth: '100%', maxHeight: 'calc(95vh - 80px)', objectFit: 'contain', borderRadius: '12px', boxShadow: '0 0 30px rgba(0,0,0,0.5)' }}
+                />
+                <a
+                  href={selectedMedia.link}
+                  target="_blank"
+                  rel="noreferrer"
+                  onClick={(e) => e.stopPropagation()}
+                  style={{ background: 'var(--accent)', color: '#fff', padding: '0.8rem 1.5rem', borderRadius: '999px', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: '0.5rem', minHeight: '44px' }}
+                >
+                  View live profile ↗
+                </a>
+              </div>
             ) : (
               <OptImg 
                 src={selectedMedia.url} 
@@ -162,7 +185,9 @@ const ProjectCategory = () => {
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: index * 0.1 }}
                   onClick={() => {
-                    if (item.website_link) {
+                    if (item.website_link && item.image && isSocialLink(item.website_link)) {
+                      setSelectedMedia({ url: item.image, type: 'image', link: item.website_link });
+                    } else if (item.website_link) {
                       setSelectedMedia({ url: item.website_link, type: 'website' });
                     } else if (item.video) {
                       setSelectedMedia({ url: item.video, type: 'video' });
@@ -196,6 +221,7 @@ const ProjectCategory = () => {
                   ) : item.image ? (
                     <LazyBg 
                       image={item.image}
+                      tallPosition="center 12%"
                       style={{ 
                         backgroundSize: 'cover',
                         backgroundPosition: 'center',
@@ -275,7 +301,7 @@ const ProjectCategory = () => {
                       {item.website_link && (
                         <div style={{ background: 'var(--accent)', color: '#000', padding: '0.3rem 0.6rem', borderRadius: '20px', fontSize: '0.75rem', fontWeight: 'bold', display: 'flex', alignItems: 'center', gap: '4px' }}>
                           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line></svg>
-                          Live Site
+                          {isSocialLink(item.website_link) ? 'Live Profile' : 'Live Site'}
                         </div>
                       )}
                       {item.document && !item.website_link && (
