@@ -1,8 +1,8 @@
 import { useParams, Link, Navigate } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { m as motion } from 'framer-motion';
 import { useState, useEffect } from 'react';
 import { LazyVideo, LazyBg } from '../components/LazyMedia';
-import { supabase } from '../supabaseClient';
+import { db as supabase } from '../lib/db';
 
 const BusinessDetail = () => {
   const { id } = useParams();

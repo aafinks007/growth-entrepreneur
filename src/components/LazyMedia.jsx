@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { optimized, widthFor } from '../lib/img';
 
 // Becomes true once the element is near the viewport (and stays true).
 const useNearViewport = (ref, margin = '300px') => {
@@ -44,14 +45,25 @@ export const LazyVideo = ({ src, ...props }) => {
   );
 };
 
-// Div with a background image that is only requested when close to the screen.
+// Div with a background image that is only requested when close to the screen,
+// at the size it is shown (falls back to the original file if the optimized one fails).
 export const LazyBg = ({ image, style, ...props }) => {
   const ref = useRef(null);
   const near = useNearViewport(ref);
+  const [bg, setBg] = useState(null);
+  useEffect(() => {
+    if (!near || !image) return;
+    const url = optimized(image, widthFor(ref.current));
+    if (url === image) { setBg(image); return; }
+    const probe = new Image();
+    probe.onload = () => setBg(url);
+    probe.onerror = () => setBg(image);
+    probe.src = url;
+  }, [near, image]);
   return (
     <div
       ref={ref}
-      style={{ ...style, backgroundImage: near && image ? `url(${image})` : undefined, backgroundColor: 'rgba(255,255,255,0.04)' }}
+      style={{ ...style, backgroundImage: bg ? `url(${bg})` : undefined, backgroundColor: 'rgba(255,255,255,0.04)' }}
       {...props}
     />
   );

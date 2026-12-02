@@ -1,4 +1,5 @@
 import { lazy, Suspense, useState, useEffect } from 'react';
+import { LazyMotion, domAnimation, MotionConfig } from 'framer-motion';
 import { BrowserRouter as Router, Routes, Route, Navigate, useParams } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
@@ -61,6 +62,8 @@ function App() {
   const idle = useWhenIdle();
   const aiEnabled = useAIEnabled(idle);
   return (
+    <LazyMotion features={domAnimation}>
+    <MotionConfig reducedMotion="user">
     <Router>
       <ScrollToTop />
       <div className="App">
@@ -106,6 +109,8 @@ function App() {
         </a>
       </div>
     </Router>
+    </MotionConfig>
+    </LazyMotion>
   );
 }
 

@@ -1,8 +1,8 @@
-import { motion } from 'framer-motion';
+import { m as motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 import { LazyVideo, LazyBg } from '../components/LazyMedia';
-import { supabase } from '../supabaseClient';
+import { db as supabase } from '../lib/db';
 
 const Projects = () => {
   const [categories, setCategories] = useState([]);

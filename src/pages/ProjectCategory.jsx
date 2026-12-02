@@ -1,8 +1,9 @@
 import { useParams, Link, Navigate } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { m as motion } from 'framer-motion';
 import { useState, useEffect } from 'react';
 import { LazyVideo, LazyBg } from '../components/LazyMedia';
-import { supabase } from '../supabaseClient';
+import { db as supabase } from '../lib/db';
+import OptImg from '../components/OptImg';
 
 const ProjectCategory = () => {
   const { slug } = useParams();
@@ -139,8 +140,10 @@ const ProjectCategory = () => {
                 />
               </div>
             ) : (
-              <img 
+              <OptImg 
                 src={selectedMedia.url} 
+                width={1920}
+                loading="eager"
                 alt="Full Screen" 
                 style={{ maxWidth: '95%', maxHeight: '95%', objectFit: 'contain', borderRadius: '8px', boxShadow: '0 0 30px rgba(0,0,0,0.5)' }}
               />

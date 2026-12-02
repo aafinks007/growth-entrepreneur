@@ -1,14 +1,14 @@
 import { Link, useLocation } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { m as motion } from 'framer-motion';
 import { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
-import { getSetting } from '../lib/siteSettings';
+import { getSetting, getSettingCached } from '../lib/siteSettings';
 
 const Navbar = () => {
   const location = useLocation();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [showBusinesses, setShowBusinesses] = useState(true);
-  const [showClients, setShowClients] = useState(true);
+  const [showBusinesses, setShowBusinesses] = useState(() => getSettingCached('show_businesses', true) !== false);
+  const [showClients, setShowClients] = useState(() => getSettingCached('show_clients', true) !== false);
 
   useEffect(() => {
     getSetting('show_businesses', true).then((v) => setShowBusinesses(v !== false));

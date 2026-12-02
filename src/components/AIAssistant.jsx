@@ -1,7 +1,8 @@
 import { useState, useRef, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m as motion, AnimatePresence } from 'framer-motion';
 import { MessageCircle, X, Send, Bot, ImagePlus } from 'lucide-react';
-import { supabase } from '../supabaseClient';
+import { db as supabase } from '../lib/db';
+import OptImg from './OptImg';
 
 const AIAssistant = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -242,7 +243,7 @@ const AIAssistant = () => {
               backgroundColor: 'rgba(59, 130, 246, 0.1)'
             }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                <img src={settings.avatar_url} alt="Aafin" style={{ width: '36px', height: '36px', borderRadius: '50%', objectFit: 'cover', border: '2px solid var(--accent)' }} />
+                <OptImg src={settings.avatar_url} width={96} alt="Aafin" style={{ width: '36px', height: '36px', borderRadius: '50%', objectFit: 'cover', border: '2px solid var(--accent)' }} />
                 <h3 style={{ margin: 0, fontSize: '1.1rem', fontWeight: '600' }}>Aafin</h3>
               </div>
               <button 
@@ -271,7 +272,7 @@ const AIAssistant = () => {
                   maxWidth: '90%'
                 }}>
                   {msg.role === 'assistant' && (
-                    <img src={settings.avatar_url} alt="AI" style={{ width: '28px', height: '28px', borderRadius: '50%', objectFit: 'cover', flexShrink: 0, marginBottom: '2px' }} />
+                    <OptImg src={settings.avatar_url} width={96} alt="AI" style={{ width: '28px', height: '28px', borderRadius: '50%', objectFit: 'cover', flexShrink: 0, marginBottom: '2px' }} />
                   )}
                   <div 
                     style={{
@@ -299,7 +300,7 @@ const AIAssistant = () => {
               
               {isLoading && (
                 <div style={{ display: 'flex', gap: '8px', alignItems: 'flex-end', alignSelf: 'flex-start' }}>
-                  <img src={settings.avatar_url} alt="AI" style={{ width: '28px', height: '28px', borderRadius: '50%', objectFit: 'cover', flexShrink: 0, marginBottom: '2px' }} />
+                  <OptImg src={settings.avatar_url} width={96} alt="AI" style={{ width: '28px', height: '28px', borderRadius: '50%', objectFit: 'cover', flexShrink: 0, marginBottom: '2px' }} />
                   <div style={{
                     backgroundColor: 'rgba(255, 255, 255, 0.08)',
                     padding: '0.75rem 1rem',

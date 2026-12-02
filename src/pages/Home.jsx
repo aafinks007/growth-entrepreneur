@@ -1,7 +1,8 @@
-import { motion, useMotionValue, useTransform, animate } from 'framer-motion';
+import { m as motion } from 'framer-motion';
 import { Link, useNavigate } from 'react-router-dom';
 import { useState, useEffect, lazy, Suspense } from 'react';
-import { supabase } from '../supabaseClient';
+import { db as supabase } from '../lib/db';
+import OptImg from '../components/OptImg';
 
 const NetworkBackground = lazy(() => import('../components/NetworkBackground'));
 
@@ -20,17 +21,21 @@ const useShow3D = () => {
   return show;
 };
 
-// Custom Counter Component
+// Lightweight count-up (no animation library needed)
 const AnimatedCounter = ({ from, to, duration = 2 }) => {
-  const count = useMotionValue(from);
-  const rounded = useTransform(count, (latest) => Math.round(latest));
-
+  const [value, setValue] = useState(from);
   useEffect(() => {
-    const controls = animate(count, to, { duration, ease: "easeOut" });
-    return controls.stop;
-  }, [count, to, duration]);
-
-  return <motion.span>{rounded}</motion.span>;
+    let raf;
+    const start = performance.now();
+    const tick = (now) => {
+      const t = Math.min(1, (now - start) / (duration * 1000));
+      setValue(Math.round(from + (to - from) * (1 - Math.pow(1 - t, 3))));
+      if (t < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [from, to, duration]);
+  return <span>{value}</span>;
 };
 
 // Title Animation variants
@@ -53,24 +58,25 @@ const wordVariants = {
 
 const Home = () => {
   const navigate = useNavigate();
-  const [profile, setProfile] = useState(null);
-  const [homeImages, setHomeImages] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const profileQuery = supabase.from('profile_info').select('*').eq('id', 1).single();
+  const imagesQuery = supabase.from('home_images').select('*').eq('is_visible', true).order('order_index', { ascending: true }).order('created_at', { ascending: false });
+  // Show the last saved copy instantly (repeat visits), then refresh from the database
+  const [profile, setProfile] = useState(() => profileQuery.cached() || null);
+  const [homeImages, setHomeImages] = useState(() => imagesQuery.cached() || []);
+  const [loading, setLoading] = useState(() => !profileQuery.cached());
   const [selectedImage, setSelectedImage] = useState(null); // For Lightbox
   const show3D = useShow3D();
 
   useEffect(() => {
-    const fetchData = async () => {
-      setLoading(true);
-      const [{ data: profileData }, { data: imagesData }] = await Promise.all([
-        supabase.from('profile_info').select('*').eq('id', 1).single(),
-        supabase.from('home_images').select('*').eq('is_visible', true).order('order_index', { ascending: true }).order('created_at', { ascending: false }),
-      ]);
+    let alive = true;
+    Promise.all([profileQuery, imagesQuery]).then(([{ data: profileData }, { data: imagesData }]) => {
+      if (!alive) return;
       if (profileData) setProfile(profileData);
       if (imagesData) setHomeImages(imagesData);
       setLoading(false);
-    };
-    fetchData();
+    });
+    return () => { alive = false; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   if (loading) {
@@ -114,8 +120,10 @@ const Home = () => {
               style={{ width: '90%', height: '90%', borderRadius: '8px', border: 'none', background: '#fff' }}
             />
           ) : (
-            <img 
+            <OptImg 
               src={selectedImage} 
+              width={1920}
+              loading="eager"
               alt="Full Screen" 
               style={{
                 maxWidth: '95%',
@@ -152,16 +160,12 @@ const Home = () => {
             }}>
               {/* Profile Card (Left Column) */}
               <motion.div
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1, y: [0, -15, 0] }}
-                transition={{ 
-                  opacity: { duration: 0.8 },
-                  scale: { duration: 0.8 },
-                  y: { duration: 4, repeat: Infinity, ease: "easeInOut" } 
-                }}
+                className="profile-card"
+                initial={{ opacity: 0, scale: 0.95 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.5 }}
                 style={{
                   background: 'rgba(255, 255, 255, 0.05)',
-                  backdropFilter: 'blur(10px)',
                   border: '1px solid rgba(255,255,255,0.1)',
                   borderRadius: '24px',
                   padding: '1.5rem',
@@ -182,11 +186,15 @@ const Home = () => {
                 }}>
                   <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(59, 130, 246, 0.2), transparent)', zIndex: 1 }}></div>
                   {profile.photo_url && (
-                    <img 
+                    <OptImg 
                       src={profile.photo_url} 
+                      widths={[640, 960]}
+                      sizes="350px"
+                      loading="eager"
                       alt="Aafin K S"
                       fetchPriority="high"
-                      decoding="async"
+                      width="300"
+                      height="400"
                       style={{ width: '100%', height: '100%', objectFit: 'cover' }} 
                     />
                   )}
@@ -437,11 +445,11 @@ const GallerySection = ({ homeImages, setSelectedImage, navigate }) => {
                   position: 'relative'
                 }}
               >
-                <img 
+                <OptImg 
                   src={img.image_url} 
-                  alt="Gallery" 
-                  loading="lazy"
-                  decoding="async"
+                  widths={[256, 640, 960]}
+                  sizes="(max-width: 600px) 92vw, 300px"
+                  alt="Gallery"
                   style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                 />
                 {img.link_url && (

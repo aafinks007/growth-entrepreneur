@@ -1,9 +1,10 @@
 import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m as motion, AnimatePresence } from 'framer-motion';
 import { Search, X } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { supabase } from '../supabaseClient';
+import { db as supabase } from '../lib/db';
 import { getSetting } from '../lib/siteSettings';
+import OptImg from './OptImg';
 import skillsData from '../data/servicesDetails.json';
 
 const GlobalSearch = () => {
@@ -223,7 +224,7 @@ const GlobalSearch = () => {
                               className="search-result-item"
                             >
                               {cat.image ? (
-                                <img src={cat.image} alt={cat.title} style={{ width: '50px', height: '50px', objectFit: 'cover', borderRadius: '8px' }} />
+                                <OptImg src={cat.image} width={256} alt={cat.title} style={{ width: '50px', height: '50px', objectFit: 'cover', borderRadius: '8px' }} />
                               ) : (
                                 <div style={{ width: '50px', height: '50px', background: 'rgba(255,255,255,0.1)', borderRadius: '8px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><Search size={20} /></div>
                               )}
@@ -245,7 +246,7 @@ const GlobalSearch = () => {
                               style={{ display: 'flex', alignItems: 'center', gap: '1rem', padding: '1rem', background: 'rgba(255,255,255,0.03)', borderRadius: '12px', cursor: 'default' }}
                             >
                               {project.image ? (
-                                <img src={project.image} alt={project.title} style={{ width: '50px', height: '50px', objectFit: 'cover', borderRadius: '8px' }} />
+                                <OptImg src={project.image} width={256} alt={project.title} style={{ width: '50px', height: '50px', objectFit: 'cover', borderRadius: '8px' }} />
                               ) : (
                                 <div style={{ width: '50px', height: '50px', background: 'rgba(255,255,255,0.1)', borderRadius: '8px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><Search size={20} /></div>
                               )}
@@ -273,7 +274,7 @@ const GlobalSearch = () => {
                               className="search-result-item"
                             >
                               {client.logo_url ? (
-                                <img src={client.logo_url} alt={client.name} style={{ width: '50px', height: '50px', objectFit: 'contain', background: '#fff', borderRadius: '8px', padding: '4px' }} />
+                                <OptImg src={client.logo_url} width={256} alt={client.name} style={{ width: '50px', height: '50px', objectFit: 'contain', background: '#fff', borderRadius: '8px', padding: '4px' }} />
                               ) : (
                                 <div style={{ width: '50px', height: '50px', background: 'rgba(255,255,255,0.1)', borderRadius: '8px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><Search size={20} /></div>
                               )}
@@ -301,7 +302,7 @@ const GlobalSearch = () => {
                               className="search-result-item"
                             >
                               {business.logo_url ? (
-                                <img src={business.logo_url} alt={business.name} style={{ width: '50px', height: '50px', objectFit: 'contain', background: '#fff', borderRadius: '8px', padding: '4px' }} />
+                                <OptImg src={business.logo_url} width={256} alt={business.name} style={{ width: '50px', height: '50px', objectFit: 'contain', background: '#fff', borderRadius: '8px', padding: '4px' }} />
                               ) : (
                                 <div style={{ width: '50px', height: '50px', background: 'rgba(255,255,255,0.1)', borderRadius: '8px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><Search size={20} /></div>
                               )}

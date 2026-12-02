@@ -1,7 +1,8 @@
-import { motion } from 'framer-motion';
+import { m as motion } from 'framer-motion';
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { supabase } from '../supabaseClient';
+import { db as supabase } from '../lib/db';
+import OptImg from '../components/OptImg';
 
 const Clients = () => {
   const [clients, setClients] = useState([]);
@@ -102,11 +103,10 @@ const Clients = () => {
                         justifyContent: 'center',
                         boxShadow: '0 10px 25px rgba(0,0,0,0.5)'
                       }}>
-                        <img 
+                        <OptImg 
                           src={client.logo_url} 
-                          alt={client.name} 
-                          loading="lazy"
-                          decoding="async"
+                          width={256}
+                          alt={client.name}
                           style={{ width: '100%', height: '100%', objectFit: 'contain' }} 
                         />
                       </div>
