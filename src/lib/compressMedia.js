@@ -74,7 +74,9 @@ const loadFFmpeg = () => {
 };
 
 export async function compressVideo(file) {
-  if (!file.type.startsWith('video/') || file.size < VIDEO_SKIP_BELOW_BYTES) return file;
+  if (!file.type.startsWith('video/')) return file;
+  // small MP4/WebM files are fine as they are; other formats (MOV, AVI...) are always converted to MP4
+  if (file.size < VIDEO_SKIP_BELOW_BYTES && /video\/(mp4|webm)/.test(file.type)) return file;
   let skipped = false;
   let ffmpeg;
   const skip = () => { skipped = true; try { ffmpeg?.terminate(); } catch { /* ignore */ } };

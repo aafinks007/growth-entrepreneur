@@ -468,3 +468,49 @@ button, a { -webkit-tap-highlight-color: transparent; touch-action: manipulation
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
+
+/* ---- Admin upload areas ---- */
+.upload-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 1rem; }
+.upload-zone { display: flex; flex-direction: column; gap: 0.5rem; min-width: 0; }
+.upload-label, .admin-label { display: block; font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 0.4rem; }
+.upload-drop {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.4rem;
+  min-height: 140px; padding: 1.25rem; text-align: center; cursor: pointer;
+  border: 2px dashed rgba(59, 130, 246, 0.45); border-radius: 14px;
+  background: rgba(59, 130, 246, 0.06); color: var(--accent);
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+}
+.upload-drop strong { color: #fff; font-weight: 600; font-size: 0.95rem; }
+.upload-drop small { color: var(--text-secondary); font-size: 0.8rem; line-height: 1.4; }
+.upload-drop:hover, .upload-drop:focus-visible, .upload-drop.is-over { background: rgba(59, 130, 246, 0.14); border-color: var(--accent); outline: none; }
+.upload-drop.is-over { transform: scale(1.01); }
+.upload-drop.is-busy { cursor: progress; border-style: solid; }
+.upload-spin { animation: upload-spin 1s linear infinite; }
+@keyframes upload-spin { to { transform: rotate(360deg); } }
+.upload-folder, .upload-replace {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; align-self: flex-start;
+  background: rgba(255, 255, 255, 0.06); color: #fff; border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px; padding: 0.55rem 0.9rem; font-size: 0.85rem; cursor: pointer; min-height: 40px;
+}
+.upload-folder:hover, .upload-replace:hover { border-color: var(--accent); }
+.upload-preview { position: relative; height: 140px; border-radius: 14px; overflow: hidden; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(52, 199, 89, 0.4); }
+.upload-preview img, .upload-preview video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.upload-doc { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.4rem; color: #34c759; font-size: 0.9rem; }
+.upload-remove {
+  position: absolute; top: 8px; right: 8px; width: 32px; height: 32px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(0, 0, 0, 0.7); color: #fff; border: 1px solid rgba(255, 255, 255, 0.2); cursor: pointer;
+}
+.upload-progress { height: 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
+.upload-progress span { display: block; height: 100%; background: var(--accent); transition: width 0.3s; }
+.admin-field-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 1rem; margin-bottom: 1.25rem; }
+.admin-input { width: 100%; padding: 0.8rem; border-radius: 8px; background: rgba(0, 0, 0, 0.6); border: 1px solid rgba(255, 255, 255, 0.12); color: #fff; }
+
+/* Plain "Choose file" inputs elsewhere in the admin: dark, readable button instead of a white box */
+input[type="file"] { color: var(--text-secondary); font-size: 0.85rem; max-width: 100%; }
+input[type="file"]::file-selector-button {
+  margin-right: 0.75rem; padding: 0.6rem 1rem; border-radius: 8px; cursor: pointer;
+  border: 1px solid rgba(59, 130, 246, 0.5); background: rgba(59, 130, 246, 0.12); color: #fff; font-weight: 600;
+  transition: background 0.2s;
+}
+input[type="file"]::file-selector-button:hover { background: rgba(59, 130, 246, 0.25); }

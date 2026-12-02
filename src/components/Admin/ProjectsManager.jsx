@@ -3,6 +3,8 @@ import { supabase } from '../../supabaseClient';
 import { DndContext, closestCenter, KeyboardSensor, PointerSensor, useSensor, useSensors } from '@dnd-kit/core';
 import { arrayMove, SortableContext, sortableKeyboardCoordinates, verticalListSortingStrategy } from '@dnd-kit/sortable';
 import { SortableRow } from './SortableRow';
+import UploadDropzone from './UploadDropzone';
+import { expandZips, kindOf, titleFromName } from '../../lib/collectFiles';
 
 const ProjectsManager = () => {
   const [projects, setProjects] = useState([]);
@@ -13,6 +15,10 @@ const ProjectsManager = () => {
   const [isAdding, setIsAdding] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
   const [uploading, setUploading] = useState(false);
+  const [uploadingKind, setUploadingKind] = useState(null);
+  const [isBulk, setIsBulk] = useState(false);
+  const [bulk, setBulk] = useState({ category_id: '', client_id: '', business_id: '' });
+  const [bulkStatus, setBulkStatus] = useState(null);
   
   const [formData, setFormData] = useState({ 
     id: '', 
@@ -87,88 +93,83 @@ const ProjectsManager = () => {
     setIsAdding(true);
   };
 
-  const handleFileUpload = async (e, type) => {
-    const file = e.target.files[0];
-    if (!file) return;
-
-    setUploading(true);
-    const fileExt = file.name.split('.').pop();
-    const fileName = `${Date.now()}_${Math.random().toString(36).substring(7)}.${fileExt}`;
-
-    const { error: uploadError } = await supabase.storage
-      .from('portfolio-media')
-      .upload(fileName, file);
-
-    if (uploadError) {
-      alert('Error uploading file: ' + uploadError.message);
-      setUploading(false);
-      return;
-    }
-
-    const { data } = supabase.storage
-      .from('portfolio-media')
-      .getPublicUrl(fileName);
-
-    if (type === 'video') {
-      setFormData(prev => ({ ...prev, video: data.publicUrl }));
-    } else if (type === 'document') {
-      setFormData(prev => ({ ...prev, document: data.publicUrl }));
-    } else {
-      setFormData(prev => ({ ...prev, image: data.publicUrl }));
-    }
-    
-    setUploading(false);
+  // Uploads one file to storage (images/videos are compressed automatically) and returns its public URL
+  const uploadToStorage = async (file) => {
+    const kind = kindOf(file);
+    const ext = kind === 'video' && !/webm$/i.test(file.name) ? 'mp4' : (file.name.split('.').pop() || 'bin').toLowerCase();
+    const fileName = `${Date.now()}_${Math.random().toString(36).substring(7)}.${ext}`;
+    const { error } = await supabase.storage.from('portfolio-media').upload(fileName, file);
+    if (error) throw error;
+    return supabase.storage.from('portfolio-media').getPublicUrl(fileName).data.publicUrl;
   };
 
-  const handleBulkUpload = async (e) => {
-    const files = Array.from(e.target.files);
-    if (files.length === 0) return;
+  const handleFileUpload = async (files, type) => {
+    let file = files[0];
+    if (!file) return;
+    if (kindOf(file) === 'zip') {
+      const inside = (await expandZips([file])).filter((f) => kindOf(f) === type);
+      if (!inside.length) { alert(`No ${type} found inside this ZIP.`); return; }
+      file = inside[0];
+    }
+    setUploading(true);
+    setUploadingKind(type);
+    try {
+      const url = await uploadToStorage(file);
+      setFormData(prev => ({ ...prev, [type]: url, title: prev.title || titleFromName(file.name) }));
+    } catch (err) {
+      alert('Error uploading file: ' + err.message);
+    }
+    setUploading(false);
+    setUploadingKind(null);
+  };
 
-    const defaultCategoryId = categories.length > 0 ? categories[0].id : null;
-    
-    if (!defaultCategoryId) {
-      alert('Please create at least one Category first before bulk uploading projects.');
+  // Bulk: every image / video / document (also from folders and ZIP files) becomes its own project
+  const handleBulkUpload = async (picked) => {
+    if (!bulk.category_id) {
+      alert('Choose a category for these projects first.');
+      return;
+    }
+    setUploading(true);
+    setBulkStatus({ done: 0, total: 0, failed: 0, note: 'Reading files…' });
+    let files = [];
+    try {
+      files = (await expandZips(picked, (note) => setBulkStatus(s => ({ ...s, note }))))
+        .filter((f) => ['image', 'video', 'document'].includes(kindOf(f)));
+    } catch (err) {
+      alert('Could not open the ZIP file: ' + err.message);
+    }
+    if (!files.length) {
+      setUploading(false);
+      setBulkStatus(null);
+      alert('No images, videos or documents found.');
       return;
     }
 
-    setUploading(true);
-    let uploadedCount = 0;
-    let errorCount = 0;
-
+    let done = 0, failed = 0;
+    setBulkStatus({ done, total: files.length, failed, note: '' });
     for (const file of files) {
-      const fileExt = file.name.split('.').pop();
-      const fileName = `${Date.now()}_${Math.random().toString(36).substring(7)}.${fileExt}`;
-
-      const { error: uploadError } = await supabase.storage.from('portfolio-media').upload(fileName, file);
-      if (uploadError) {
-        errorCount++;
-        continue;
+      setBulkStatus({ done, total: files.length, failed, note: file.name });
+      try {
+        const url = await uploadToStorage(file);
+        const { error } = await supabase.from('projects').insert([{
+          id: `proj_${Date.now()}_${Math.random().toString(36).substring(7)}`,
+          title: titleFromName(file.name),
+          category_id: parseInt(bulk.category_id),
+          client_id: bulk.client_id ? parseInt(bulk.client_id) : null,
+          business_id: bulk.business_id ? parseInt(bulk.business_id) : null,
+          [kindOf(file)]: url,
+        }]);
+        if (error) throw error;
+        done++;
+      } catch (err) {
+        console.error('Bulk upload failed for', file.name, err);
+        failed++;
       }
-
-      const { data } = supabase.storage.from('portfolio-media').getPublicUrl(fileName);
-      const title = file.name.replace(`.${fileExt}`, '');
-
-      const payload = {
-        id: `proj_${Date.now()}_${Math.random().toString(36).substring(7)}`,
-        title: title,
-        category_id: defaultCategoryId,
-        image: data.publicUrl
-      };
-
-      const { error: insertError } = await supabase.from('projects').insert([payload]);
-      if (insertError) {
-        errorCount++;
-      } else {
-        uploadedCount++;
-      }
+      setBulkStatus({ done, total: files.length, failed, note: '' });
     }
-    
-    if (errorCount > 0 || uploadedCount > 0) {
-      alert(`Bulk Upload Finished! Added ${uploadedCount} projects. Failed: ${errorCount}`);
-    }
-    fetchProjects();
     setUploading(false);
-    e.target.value = null;
+    setBulkStatus({ done, total: files.length, failed, note: 'finished' });
+    fetchProjects();
   };
 
   const handleAddSubmit = async (e) => {
@@ -239,13 +240,16 @@ const ProjectsManager = () => {
 
   return (
     <div>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem', marginBottom: '2rem' }}>
         <h2>Manage Projects</h2>
-        <div style={{ display: 'flex', gap: '1rem' }}>
-          <label style={{ background: 'var(--accent)', color: '#000', padding: '0.5rem 1rem', borderRadius: '4px', cursor: uploading ? 'not-allowed' : 'pointer', fontWeight: 'bold', display: 'flex', alignItems: 'center' }}>
-            {uploading ? 'Uploading...' : 'Bulk Upload'}
-            <input type="file" accept="image/*" multiple onChange={handleBulkUpload} disabled={uploading} style={{ display: 'none' }} />
-          </label>
+        <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
+          <button
+            onClick={() => { setIsBulk(!isBulk); setBulkStatus(null); }}
+            disabled={uploading}
+            style={{ background: isBulk ? 'rgba(255,255,255,0.1)' : 'var(--accent)', color: isBulk ? '#fff' : '#000', padding: '0.5rem 1rem', borderRadius: '4px', border: 'none', cursor: uploading ? 'not-allowed' : 'pointer', fontWeight: 'bold' }}
+          >
+            {isBulk ? 'Close Bulk Upload' : 'Bulk Upload'}
+          </button>
           <button 
             onClick={() => {
               if (isAdding) {
@@ -263,29 +267,74 @@ const ProjectsManager = () => {
         </div>
       </div>
 
+      {isBulk && (
+        <div className="glass-panel" style={{ padding: 'clamp(1.25rem, 4vw, 2rem)', marginBottom: '2rem' }}>
+          <h4 style={{ color: 'var(--accent)', marginBottom: '0.25rem' }}>Bulk Upload</h4>
+          <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', marginBottom: '1.25rem' }}>
+            Add many projects at once: select files, a whole folder or a ZIP. Each image, video or PDF becomes one project, named from its file name.
+          </p>
+          <div className="admin-field-row">
+            <div>
+              <label className="admin-label">Category *</label>
+              <select className="admin-input" value={bulk.category_id} onChange={e => setBulk({ ...bulk, category_id: e.target.value })} disabled={uploading}>
+                <option value="">Select Category...</option>
+                {categories.map(cat => <option key={cat.id} value={cat.id}>{cat.title}</option>)}
+              </select>
+            </div>
+            <div>
+              <label className="admin-label">Client (Optional)</label>
+              <select className="admin-input" value={bulk.client_id} onChange={e => setBulk({ ...bulk, client_id: e.target.value })} disabled={uploading}>
+                <option value="">No Client</option>
+                {clients.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
+              </select>
+            </div>
+            <div>
+              <label className="admin-label">Business (Optional)</label>
+              <select className="admin-input" value={bulk.business_id} onChange={e => setBulk({ ...bulk, business_id: e.target.value })} disabled={uploading}>
+                <option value="">No Business</option>
+                {businesses.map(b => <option key={b.id} value={b.id}>{b.name}</option>)}
+              </select>
+            </div>
+          </div>
+          <UploadDropzone
+            kind="bulk"
+            multiple
+            allowFolder
+            accept="image/*,video/*,.pdf,.doc,.docx,.zip,application/zip"
+            hint="Images, videos, PDFs, folders or ZIP files. Everything is compressed automatically."
+            busy={uploading}
+            busyText={bulkStatus?.total ? `Uploading ${bulkStatus.done + bulkStatus.failed + 1} of ${bulkStatus.total}…` : (bulkStatus?.note || 'Reading files…')}
+            onFiles={handleBulkUpload}
+          />
+          {bulkStatus?.total > 0 && (
+            <div style={{ marginTop: '1rem' }}>
+              <div className="upload-progress"><span style={{ width: `${Math.round(((bulkStatus.done + bulkStatus.failed) / bulkStatus.total) * 100)}%` }} /></div>
+              <p style={{ fontSize: '0.9rem', marginTop: '0.5rem', color: bulkStatus.note === 'finished' ? '#34c759' : 'var(--text-secondary)' }}>
+                {bulkStatus.note === 'finished'
+                  ? `Done: ${bulkStatus.done} project${bulkStatus.done === 1 ? '' : 's'} added${bulkStatus.failed ? `, ${bulkStatus.failed} failed` : ''}.`
+                  : `${bulkStatus.done} of ${bulkStatus.total} added${bulkStatus.note ? ` · ${bulkStatus.note}` : ''}`}
+              </p>
+            </div>
+          )}
+        </div>
+      )}
+
       {isAdding && (
-        <form onSubmit={handleAddSubmit} className="glass-panel" style={{ padding: '2rem', marginBottom: '2rem', display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
+        <form onSubmit={handleAddSubmit} className="glass-panel" style={{ padding: 'clamp(1.25rem, 4vw, 2rem)', marginBottom: '2rem', display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
           
           <div style={{ width: '100%', marginBottom: '1rem' }}>
-            <h4 style={{ color: 'var(--accent)', marginBottom: '1rem' }}>Media Uploader</h4>
-            <div style={{ display: 'flex', gap: '2rem', flexWrap: 'wrap' }}>
-              <div>
-                <label style={{ display: 'block', marginBottom: '0.5rem', fontSize: '0.9rem' }}>Upload Image</label>
-                <input type="file" accept="image/*" onChange={(e) => handleFileUpload(e, 'image')} disabled={uploading} style={{ color: '#fff' }} />
-                {formData.image && <p style={{ color: '#34c759', fontSize: '0.8rem', marginTop: '0.5rem' }}>✓ Image Ready</p>}
-              </div>
-              <div>
-                <label style={{ display: 'block', marginBottom: '0.5rem', fontSize: '0.9rem' }}>Upload Video (MP4)</label>
-                <input type="file" accept="video/mp4,video/webm" onChange={(e) => handleFileUpload(e, 'video')} disabled={uploading} style={{ color: '#fff' }} />
-                {formData.video && <p style={{ color: '#34c759', fontSize: '0.8rem', marginTop: '0.5rem' }}>✓ Video Ready</p>}
-              </div>
-              <div>
-                <label style={{ display: 'block', marginBottom: '0.5rem', fontSize: '0.9rem' }}>Upload Document (PDF/Doc)</label>
-                <input type="file" accept=".pdf,.doc,.docx" onChange={(e) => handleFileUpload(e, 'document')} disabled={uploading} style={{ color: '#fff' }} />
-                {formData.document && <p style={{ color: '#34c759', fontSize: '0.8rem', marginTop: '0.5rem' }}>✓ Document Ready</p>}
-              </div>
+            <h4 style={{ color: 'var(--accent)', marginBottom: '1rem' }}>Media</h4>
+            <div className="upload-grid">
+              <UploadDropzone label="Image" kind="image" accept="image/*,.zip" hint="JPG, PNG, WebP (auto-compressed)"
+                value={formData.image} busy={uploadingKind === 'image'} onFiles={(f) => handleFileUpload(f, 'image')}
+                onClear={() => setFormData(prev => ({ ...prev, image: '' }))} />
+              <UploadDropzone label="Video" kind="video" accept="video/*,.zip" hint="MP4, MOV, WebM (auto-compressed)"
+                value={formData.video} busy={uploadingKind === 'video'} busyText="Compressing & uploading…" onFiles={(f) => handleFileUpload(f, 'video')}
+                onClear={() => setFormData(prev => ({ ...prev, video: '' }))} />
+              <UploadDropzone label="Document" kind="document" accept=".pdf,.doc,.docx,.zip" hint="PDF or Word"
+                value={formData.document} busy={uploadingKind === 'document'} onFiles={(f) => handleFileUpload(f, 'document')}
+                onClear={() => setFormData(prev => ({ ...prev, document: '' }))} />
             </div>
-            {uploading && <p style={{ color: 'var(--accent)', fontSize: '0.9rem', marginTop: '1rem' }}>Uploading file to secure storage... please wait.</p>}
           </div>
 
           <div style={{ width: '100%', height: '1px', background: 'rgba(255,255,255,0.1)', margin: '1rem 0' }} />
@@ -351,7 +400,7 @@ const ProjectsManager = () => {
                     <SortableRow key={project.id} id={project.id} style={{ borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
                       <td style={{ padding: '1rem' }}>
                         {project.video ? (
-                          <video src={project.video} muted autoPlay loop style={{ width: '60px', height: '40px', objectFit: 'cover', borderRadius: '4px' }} />
+                          <video src={project.video} muted playsInline preload="metadata" style={{ width: '60px', height: '40px', objectFit: 'cover', borderRadius: '4px' }} />
                         ) : project.image ? (
                           <img src={project.image} style={{ width: '60px', height: '40px', objectFit: 'cover', borderRadius: '4px' }} />
                         ) : project.document ? (
