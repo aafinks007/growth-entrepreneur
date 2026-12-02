@@ -2,12 +2,14 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { supabase } from '../../supabaseClient';
+import PasswordInput from '../../components/PasswordInput';
 
 const AdminLogin = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
+  const [notice, setNotice] = useState(null);
   const navigate = useNavigate();
 
   const handleLogin = async (e) => {
@@ -26,6 +28,23 @@ const AdminLogin = () => {
     } else {
       navigate('/admin/dashboard');
     }
+  };
+
+  // Sends a password reset link to the admin email
+  const handleForgot = async () => {
+    setError(null);
+    setNotice(null);
+    if (!email) {
+      setError('Enter your admin email first, then tap "Forgot password?"');
+      return;
+    }
+    setLoading(true);
+    const { error } = await supabase.auth.resetPasswordForEmail(email, {
+      redirectTo: `${window.location.origin}/admin/reset-password`,
+    });
+    setLoading(false);
+    if (error) setError(error.message);
+    else setNotice(`Password reset link sent to ${email}. Check your inbox (and spam folder).`);
   };
 
   return (
@@ -69,10 +88,17 @@ const AdminLogin = () => {
           </div>
         )}
 
+        {notice && (
+          <div style={{ background: 'rgba(52, 199, 89, 0.1)', color: '#34c759', padding: '1rem', borderRadius: '8px', marginBottom: '1.5rem', fontSize: '0.9rem' }}>
+            {notice}
+          </div>
+        )}
+
         <form onSubmit={handleLogin} style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
           <div>
             <input 
               type="email" 
+              autoComplete="email"
               placeholder="Admin Email" 
               value={email}
               onChange={(e) => setEmail(e.target.value)}
@@ -88,24 +114,7 @@ const AdminLogin = () => {
               }}
             />
           </div>
-          <div>
-            <input 
-              type="password" 
-              placeholder="Password" 
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              required
-              style={{
-                width: '100%',
-                padding: '1rem',
-                borderRadius: '8px',
-                background: 'rgba(255,255,255,0.05)',
-                border: '1px solid rgba(255,255,255,0.1)',
-                color: '#fff',
-                outline: 'none'
-              }}
-            />
-          </div>
+          <PasswordInput value={password} onChange={(e) => setPassword(e.target.value)} />
           <button 
             type="submit" 
             disabled={loading}
@@ -121,7 +130,15 @@ const AdminLogin = () => {
               transition: 'opacity 0.3s'
             }}
           >
-            {loading ? 'Authenticating...' : 'Secure Login'}
+            {loading ? 'Please wait...' : 'Secure Login'}
+          </button>
+          <button
+            type="button"
+            onClick={handleForgot}
+            disabled={loading}
+            style={{ background: 'none', border: 'none', color: 'var(--accent)', cursor: 'pointer', fontSize: '0.95rem', padding: '0.5rem' }}
+          >
+            Forgot password?
           </button>
         </form>
       </motion.div>

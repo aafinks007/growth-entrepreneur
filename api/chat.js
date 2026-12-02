@@ -4,8 +4,9 @@ import { createClient } from '@supabase/supabase-js';
 // Vercel serverless function: POST /api/chat
 // Needs GEMINI_API_KEY in Vercel > Project > Settings > Environment Variables.
 
-const WHATSAPP_NUMBER = '+974 3996 3997';
-const WHATSAPP_LINK = 'https://wa.me/97439963997';
+const WHATSAPP_NUMBER = '+974 7029 4134';
+const WHATSAPP_LINK = 'https://wa.me/97470294134';
+const INDIA_NUMBER = '+91 98475 10085';
 const MODELS = ['gemini-flash-latest', 'gemini-2.5-flash'];
 const MAX_HISTORY = 16;
 
@@ -103,7 +104,7 @@ HOW TO ANSWER:
 
 SERVICES AND CONTACT: Aafin offers SEO, Meta and Google Ads management, social media marketing, content and video production, branding and website design for businesses. ${turns >= 8
   ? `This visitor has chatted for a while: after answering, invite them to get a free consultation with Aafin on WhatsApp ${WHATSAPP_NUMBER} (${WHATSAPP_LINK}).`
-  : `Only share the WhatsApp contact ${WHATSAPP_NUMBER} (${WHATSAPP_LINK}) when they ask for contact details, pricing, or want Aafin to do the work for them.`}`;
+  : `Only share the WhatsApp contact ${WHATSAPP_NUMBER} (${WHATSAPP_LINK}) when they ask for contact details, pricing, or want Aafin to do the work for them.`} For visitors in India, Aafin can also be reached on ${INDIA_NUMBER}. Never give any other phone number.`;
 
 const cleanReply = (t = '') => t.replace(/\*\*(.*?)\*\*/g, '$1').replace(/^#{1,6}\s*/gm, '').replace(/^\s*[-*]\s+/gm, '• ').trim();
 

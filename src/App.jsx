@@ -18,6 +18,7 @@ const Businesses = lazy(() => import('./pages/Businesses'));
 const BusinessDetail = lazy(() => import('./pages/BusinessDetail'));
 const AdminLogin = lazy(() => import('./pages/Admin/AdminLogin'));
 const AdminDashboard = lazy(() => import('./pages/Admin/AdminDashboard'));
+const AdminResetPassword = lazy(() => import('./pages/Admin/AdminResetPassword'));
 
 // Non-critical widgets load after the page is idle
 const GlobalSearch = lazy(() => import('./components/GlobalSearch'));
@@ -47,6 +48,11 @@ const PageLoader = () => (
   <div style={{ paddingTop: '140px', minHeight: '60vh', textAlign: 'center', color: 'var(--accent)' }}>Loading...</div>
 );
 
+// Password-reset emails may land on any page: forward them to the reset form
+if (typeof window !== 'undefined' && /type=recovery/.test(window.location.hash) && window.location.pathname !== '/admin/reset-password') {
+  window.location.replace('/admin/reset-password' + window.location.hash);
+}
+
 function App() {
   const idle = useWhenIdle();
   const aiEnabled = useAIEnabled(idle);
@@ -69,6 +75,7 @@ function App() {
           <Route path="/contact" element={<Contact />} />
           <Route path="/admin" element={<AdminLogin />} />
           <Route path="/admin/dashboard" element={<AdminDashboard />} />
+          <Route path="/admin/reset-password" element={<AdminResetPassword />} />
         </Routes>
         </Suspense>
         <Footer />
