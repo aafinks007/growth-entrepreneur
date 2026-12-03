@@ -1,4 +1,4 @@
-import { useParams, Link, Navigate } from 'react-router-dom';
+import { useParams, Link, Navigate, useNavigate } from 'react-router-dom';
 import { m as motion } from 'framer-motion';
 import { useState, useEffect } from 'react';
 import { LazyVideo, LazyBg } from '../components/LazyMedia';
@@ -9,8 +9,12 @@ import OptImg from '../components/OptImg';
 // with a button to the live profile instead.
 const isSocialLink = (url) => /(^|[/.])(instagram|facebook|fb|tiktok|threads|x|twitter|linkedin|youtube|snapchat)\.(com|net|me)\//i.test(url || '');
 
+// Links that start with "/" open a page inside this site (e.g. a content strategy case study)
+const isInternalLink = (url) => typeof url === 'string' && url.startsWith('/');
+
 const ProjectCategory = () => {
   const { slug } = useParams();
+  const navigate = useNavigate();
   
   const [category, setCategory] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -185,7 +189,9 @@ const ProjectCategory = () => {
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: index * 0.1 }}
                   onClick={() => {
-                    if (item.website_link && item.image && isSocialLink(item.website_link)) {
+                    if (isInternalLink(item.website_link)) {
+                      navigate(item.website_link);
+                    } else if (item.website_link && item.image && isSocialLink(item.website_link)) {
                       setSelectedMedia({ url: item.image, type: 'image', link: item.website_link });
                     } else if (item.website_link) {
                       setSelectedMedia({ url: item.website_link, type: 'website' });
@@ -295,13 +301,16 @@ const ProjectCategory = () => {
                     className="project-overlay"
                   >
                     <h3 style={{ color: '#fff', margin: 0 }}>{item.title}</h3>
+                    {isInternalLink(item.website_link) && item.category && (
+                      <p style={{ color: 'rgba(255,255,255,0.8)', margin: '0.35rem 0 0', fontSize: '0.92rem' }}>{item.category}</p>
+                    )}
                     
                     {/* Media Type Badges */}
                     <div style={{ position: 'absolute', top: '1rem', right: '1rem', display: 'flex', gap: '0.5rem' }}>
                       {item.website_link && (
                         <div style={{ background: 'var(--accent)', color: '#000', padding: '0.3rem 0.6rem', borderRadius: '20px', fontSize: '0.75rem', fontWeight: 'bold', display: 'flex', alignItems: 'center', gap: '4px' }}>
                           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line></svg>
-                          {isSocialLink(item.website_link) ? 'Live Profile' : 'Live Site'}
+                          {isInternalLink(item.website_link) ? 'Case Study' : isSocialLink(item.website_link) ? 'Live Profile' : 'Live Site'}
                         </div>
                       )}
                       {item.document && !item.website_link && (

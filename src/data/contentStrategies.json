@@ -1,0 +1,645 @@
+[
+  {
+    "slug": "sports-way-qatar",
+    "brand": "Sports Way Trading",
+    "title": "Turning a gym-equipment store into a social sales channel",
+    "summary": "The content system I ran as Marketing Manager at Sports Way Trading in Qatar: what to post, when, in which format, and how every post leads to a WhatsApp enquiry or an order.",
+    "facts": [
+      [
+        "Industry",
+        "Fitness equipment & sports retail"
+      ],
+      [
+        "Market",
+        "Qatar (Al Rayyan, Doha)"
+      ],
+      [
+        "Platforms",
+        "Instagram, Facebook, TikTok, WhatsApp"
+      ],
+      [
+        "Languages",
+        "English + Arabic"
+      ],
+      [
+        "My role",
+        "Marketing Manager, Jan to Nov 2026"
+      ]
+    ],
+    "challenge": "Gym equipment is a high-ticket, considered purchase. People scroll past product photos, compare prices, and worry about delivery, installation and after-sales service. The feed needed to sell, teach and build trust at the same time, without looking like a price list.",
+    "goal": "Make every post do a job in the buying journey: get noticed, help people choose, remove the price objection, and move the conversation to WhatsApp or the website.",
+    "audiences": [
+      [
+        "Home-gym buyers",
+        "Professionals and families in Qatar who want to train at home. They care about space, price and delivery."
+      ],
+      [
+        "Gyms & facilities",
+        "Gym owners, hotels and compounds buying commercial machines. They need specs, durability and service."
+      ],
+      [
+        "Schools & academies",
+        "Sports tools, mats and equipment for PE and training. Peak demand around the school calendar."
+      ],
+      [
+        "Parents & kids",
+        "Fun, safe products like jump bags and mats, bought as gifts and for active play."
+      ]
+    ],
+    "pillars": [
+      {
+        "name": "Product Spotlight",
+        "share": 35,
+        "why": "One hero product per post: the benefit first, the key spec, then a clear way to order.",
+        "examples": [
+          {
+            "src": "https://cbewypnoboyaknagckpq.supabase.co/storage/v1/object/public/portfolio-media/1788014242518_s0bnvkr.jpeg",
+            "alt": "Foldable treadmill poster"
+          },
+          {
+            "src": "https://cbewypnoboyaknagckpq.supabase.co/storage/v1/object/public/portfolio-media/1788014233662_88mdz4.png",
+            "alt": "60 Pro treadmill poster"
+          },
+          {
+            "src": "https://cbewypnoboyaknagckpq.supabase.co/storage/v1/object/public/portfolio-media/1788010604865_qz78.png",
+            "alt": "T60 Pro treadmill poster"
+          },
+          {
+            "src": "https://cbewypnoboyaknagckpq.supabase.co/storage/v1/object/public/portfolio-media/1786009582607_1yw9li.jpg",
+            "alt": "Conlin treadmill poster"
+          },
+          {
+            "src": "https://cbewypnoboyaknagckpq.supabase.co/storage/v1/object/public/portfolio-media/1788013964553_1dkhrs.jpg",
+            "alt": "Neoprene dumbbell poster"
+          },
+          {
+            "src": "https://cbewypnoboyaknagckpq.supabase.co/storage/v1/object/public/portfolio-media/1788014235964_0jd818.png",
+            "alt": "Foosball table poster"
+          },
+          {
+            "src": "https://cbewypnoboyaknagckpq.supabase.co/storage/v1/object/public/portfolio-media/1788010679316_wkp74v.png",
+            "alt": "Air bike poster"
+          }
+        ]
+      },
+      {
+        "name": "Offers & Easy Payment",
+        "share": 20,
+        "why": "Removes the price objection. Instalment messages like Train Today, Pay Later and new-stock alerts create a reason to message now.",
+        "examples": [
+          {
+            "src": "https://cbewypnoboyaknagckpq.supabase.co/storage/v1/object/public/portfolio-media/1788010660710_apsq0k.png",
+            "alt": "Train today pay later poster"
+          },
+          {
+            "src": "https://cbewypnoboyaknagckpq.supabase.co/storage/v1/object/public/portfolio-media/1788014228442_e3tj2r.jpg",
+            "alt": "New stocks ready poster"
+          },
+          {
+            "src": "https://cbewypnoboyaknagckpq.supabase.co/storage/v1/object/public/portfolio-media/1788010592532_i0olbf.png",
+            "alt": "New stocks ready poster, second version"
+          }
+        ]
+      },
+      {
+        "name": "Education & Buying Guides",
+        "share": 20,
+        "why": "Helps people choose the right machine. Spec sheets and guides build trust and get saved and shared.",
+        "examples": [
+          {
+            "src": "https://cbewypnoboyaknagckpq.supabase.co/storage/v1/object/public/portfolio-media/1788010572763_evz5k8.png",
+            "alt": "What does a complete home gym need poster"
+          },
+          {
+            "src": "https://cbewypnoboyaknagckpq.supabase.co/storage/v1/object/public/portfolio-media/1788014232450_5kwmia.png",
+            "alt": "Elliptical specification sheet"
+          },
+          {
+            "src": "https://cbewypnoboyaknagckpq.supabase.co/storage/v1/object/public/portfolio-media/1788014231384_hmh9n.png",
+            "alt": "Pectoral fly machine specification sheet"
+          },
+          {
+            "src": "https://cbewypnoboyaknagckpq.supabase.co/storage/v1/object/public/portfolio-media/1788014225564_dfbkip.png",
+            "alt": "EVA flooring mat specification sheet"
+          }
+        ]
+      },
+      {
+        "name": "Moments & Seasons",
+        "share": 15,
+        "why": "Rides what Qatar is already talking about, such as the World Cup or back to school, so the brand stays relevant beyond products.",
+        "examples": [
+          {
+            "src": "https://cbewypnoboyaknagckpq.supabase.co/storage/v1/object/public/portfolio-media/1788014237056_ct1sq.jpg",
+            "alt": "World Cup 2026 poster"
+          },
+          {
+            "src": "https://cbewypnoboyaknagckpq.supabase.co/storage/v1/object/public/portfolio-media/1788010528773_gf3vz.png",
+            "alt": "Back to school poster"
+          },
+          {
+            "src": "https://cbewypnoboyaknagckpq.supabase.co/storage/v1/object/public/portfolio-media/1788013933205_32wlg.jpg",
+            "alt": "One store all sports tools poster"
+          },
+          {
+            "src": "https://cbewypnoboyaknagckpq.supabase.co/storage/v1/object/public/portfolio-media/1793884901127_15cdue.png",
+            "alt": "Kangaroo jump bag poster"
+          }
+        ]
+      },
+      {
+        "name": "People & Trust",
+        "share": 10,
+        "why": "Puts real faces on the brand: service team, delivery and after-sales, which matters for big purchases.",
+        "examples": [
+          {
+            "src": "https://cbewypnoboyaknagckpq.supabase.co/storage/v1/object/public/portfolio-media/1788014230337_dghvj.png",
+            "alt": "Service manager introduction poster"
+          },
+          {
+            "src": "https://cbewypnoboyaknagckpq.supabase.co/storage/v1/object/public/portfolio-media/1793884899693_gb3mjj.png",
+            "alt": "Training mat poster"
+          }
+        ]
+      }
+    ],
+    "week": [
+      [
+        "Sun",
+        "Product spotlight poster"
+      ],
+      [
+        "Mon",
+        "Reel: product demo or unboxing"
+      ],
+      [
+        "Tue",
+        "Offer / Pay Later post"
+      ],
+      [
+        "Wed",
+        "Education carousel or spec sheet"
+      ],
+      [
+        "Thu",
+        "Moment or seasonal post"
+      ],
+      [
+        "Fri",
+        "Stories: polls, Q&A, customer setups"
+      ],
+      [
+        "Sat",
+        "WhatsApp broadcast + boosted best post"
+      ]
+    ],
+    "funnel": [
+      [
+        "Attention",
+        "Reels, moments and bold product visuals reach new people."
+      ],
+      [
+        "Consideration",
+        "Buying guides and spec sheets answer the questions buyers ask."
+      ],
+      [
+        "Conversion",
+        "Offers, Pay Later and a WhatsApp number on every poster turn interest into a chat."
+      ],
+      [
+        "Retention",
+        "Service team, accessories and new stock bring buyers back."
+      ]
+    ],
+    "design": {
+      "colors": [
+        "#E10600",
+        "#111111",
+        "#FFFFFF",
+        "#F2F2F2"
+      ],
+      "rules": [
+        "Product photo is the hero, with a clean or gym background",
+        "One headline, one key benefit, one price or offer",
+        "Logo top, contact strip bottom, same position on every poster",
+        "4:5 portrait size for the feed, 9:16 versions for Stories"
+      ]
+    },
+    "kpis": [
+      "WhatsApp enquiries per post",
+      "Saves and shares on education posts",
+      "Reach from non-followers on reels",
+      "Website clicks from Stories",
+      "Cost per enquiry on boosted posts"
+    ],
+    "cover": "https://cbewypnoboyaknagckpq.supabase.co/storage/v1/object/public/portfolio-media/1788014242518_s0bnvkr.jpeg"
+  },
+  {
+    "slug": "mamma-care-nursing",
+    "brand": "Mamma Care Nursing Services",
+    "title": "Warm, bilingual content for a home-nursing service",
+    "summary": "An Arabic-first content plan for a home nursing provider in Qatar, built to earn trust from families before they ever pick up the phone.",
+    "facts": [
+      [
+        "Industry",
+        "Home healthcare & nursing"
+      ],
+      [
+        "Market",
+        "Qatar"
+      ],
+      [
+        "Platforms",
+        "Instagram, Facebook, WhatsApp"
+      ],
+      [
+        "Languages",
+        "Arabic first, English support"
+      ],
+      [
+        "My role",
+        "Content strategy & poster design"
+      ]
+    ],
+    "challenge": "Families only invite a nurse into their home if they trust the service completely. Healthcare content can easily feel cold or clinical, and the audience reads mainly in Arabic.",
+    "goal": "Show care, safety and professionalism in every post, speak the family's language, and make calling or messaging feel easy.",
+    "audiences": [
+      [
+        "New mothers & families",
+        "Parents looking for newborn and post-delivery care at home."
+      ],
+      [
+        "Families of elderly parents",
+        "Sons and daughters arranging daily care and support for older relatives."
+      ]
+    ],
+    "pillars": [
+      {
+        "name": "Newborn & Mother Care",
+        "share": 40,
+        "why": "The core service, shown with gentle images and clear Arabic headlines.",
+        "examples": [
+          {
+            "src": "https://cbewypnoboyaknagckpq.supabase.co/storage/v1/object/public/portfolio-media/1793884898259_yp2ln.png",
+            "alt": "Newborn care poster in Arabic"
+          },
+          {
+            "src": "https://cbewypnoboyaknagckpq.supabase.co/storage/v1/object/public/portfolio-media/1793884895557_dk4mnv7.png",
+            "alt": "Professional newborn care poster"
+          },
+          {
+            "src": "https://cbewypnoboyaknagckpq.supabase.co/storage/v1/object/public/portfolio-media/1788010699576_b6v5ae.jpeg",
+            "alt": "Baby care poster in Arabic"
+          }
+        ]
+      },
+      {
+        "name": "Elderly Care",
+        "share": 30,
+        "why": "Shows respect and dignity for older parents, the second big need.",
+        "examples": [
+          {
+            "src": "https://cbewypnoboyaknagckpq.supabase.co/storage/v1/object/public/portfolio-media/1788010646777_qoid1t.jpeg",
+            "alt": "Elderly care poster in Arabic"
+          }
+        ]
+      },
+      {
+        "name": "Occasions & Greetings",
+        "share": 15,
+        "why": "Eid and national-day greetings keep the brand present in family moments.",
+        "examples": [
+          {
+            "src": "https://cbewypnoboyaknagckpq.supabase.co/storage/v1/object/public/portfolio-media/1788014239874_gddd4f.jpg",
+            "alt": "Eid Al-Adha greeting poster"
+          }
+        ]
+      },
+      {
+        "name": "Trust & Proof",
+        "share": 15,
+        "why": "Planned: nurse introductions, certifications, hygiene steps and family reviews (with permission).",
+        "examples": []
+      }
+    ],
+    "week": [
+      [
+        "Sun",
+        "Service post: newborn care"
+      ],
+      [
+        "Tue",
+        "Service post: elderly care"
+      ],
+      [
+        "Thu",
+        "Tips for mothers or caregivers"
+      ],
+      [
+        "Occasions",
+        "Eid, Ramadan and National Day greetings"
+      ]
+    ],
+    "funnel": [
+      [
+        "Attention",
+        "Soft, recognisable pastel posters in Arabic."
+      ],
+      [
+        "Trust",
+        "Clear services, caring visuals, professional tone."
+      ],
+      [
+        "Action",
+        "Phone and WhatsApp numbers on every design."
+      ]
+    ],
+    "design": {
+      "colors": [
+        "#F7A8C4",
+        "#8E5BB5",
+        "#FFFFFF",
+        "#5BC0BE"
+      ],
+      "rules": [
+        "Soft pastel palette that feels caring and calm",
+        "Arabic headline first, English line below where needed",
+        "Real-feeling care photography, never clinical stock",
+        "Contact numbers always in the same footer bar"
+      ]
+    },
+    "kpis": [
+      "Calls and WhatsApp messages",
+      "Profile visits after a post",
+      "Shares in family groups",
+      "Saves on tips posts"
+    ],
+    "cover": "https://cbewypnoboyaknagckpq.supabase.co/storage/v1/object/public/portfolio-media/1793884895557_dk4mnv7.png"
+  },
+  {
+    "slug": "q-fit-gym-mansoura",
+    "brand": "Q Fit Gym, Mansoura",
+    "title": "Brand and membership content for a ladies & gents gym",
+    "summary": "From brand foundations (logo, letterhead, rules and regulations) to the posters that drive membership sign-ups for a neighbourhood gym in Doha.",
+    "facts": [
+      [
+        "Industry",
+        "Gym & fitness club"
+      ],
+      [
+        "Market",
+        "Mansoura, Doha"
+      ],
+      [
+        "Platforms",
+        "Instagram, Facebook, WhatsApp"
+      ],
+      [
+        "Languages",
+        "English + Arabic"
+      ],
+      [
+        "My role",
+        "Branding documents, content & poster design"
+      ]
+    ],
+    "challenge": "A neighbourhood gym competes on trust, atmosphere and convenience. It needed a consistent brand and content that makes people walk in and ask about membership.",
+    "goal": "Give the gym one recognisable look, then use it to promote memberships, separate ladies and gents timings, and real member motivation.",
+    "audiences": [
+      [
+        "Local residents",
+        "People living or working near Mansoura who want a convenient gym."
+      ],
+      [
+        "Ladies",
+        "Women looking for a comfortable training space with ladies-only timings."
+      ],
+      [
+        "Beginners",
+        "People starting out who need encouragement and guidance."
+      ]
+    ],
+    "pillars": [
+      {
+        "name": "Brand Foundations",
+        "share": 15,
+        "why": "Logo vectorised, letterhead and gym rules and regulations, so every touchpoint looks the same.",
+        "examples": [
+          {
+            "src": "https://cbewypnoboyaknagckpq.supabase.co/storage/v1/object/public/portfolio-media/1788014229538_ej3f3j.jpeg",
+            "alt": "Q Fit Gym logo design"
+          }
+        ]
+      },
+      {
+        "name": "Membership Offers",
+        "share": 35,
+        "why": "Clear join-now posters with what is included and how to sign up.",
+        "examples": [
+          {
+            "src": "https://cbewypnoboyaknagckpq.supabase.co/storage/v1/object/public/portfolio-media/1788010616830_jshao.png",
+            "alt": "Mansoura City Gym membership poster"
+          }
+        ]
+      },
+      {
+        "name": "Motivation & Transformation",
+        "share": 30,
+        "why": "Planned: member journeys, trainer tips and before/after stories (with consent).",
+        "examples": []
+      },
+      {
+        "name": "Facilities & Timings",
+        "share": 20,
+        "why": "Planned: equipment tours, ladies and gents schedules, classes.",
+        "examples": []
+      }
+    ],
+    "week": [
+      [
+        "Sun",
+        "Membership offer"
+      ],
+      [
+        "Tue",
+        "Trainer tip reel"
+      ],
+      [
+        "Thu",
+        "Facility or class highlight"
+      ],
+      [
+        "Sat",
+        "Member motivation story"
+      ]
+    ],
+    "funnel": [
+      [
+        "Attention",
+        "Bold, energetic posters and reels."
+      ],
+      [
+        "Interest",
+        "Facilities, timings and trainers."
+      ],
+      [
+        "Action",
+        "Join-now offers with WhatsApp and walk-in details."
+      ]
+    ],
+    "design": {
+      "colors": [
+        "#E30613",
+        "#0B0B0B",
+        "#1E3A8A",
+        "#FFFFFF"
+      ],
+      "rules": [
+        "Bold black and red with the Q Fit mark",
+        "Action photography of real training",
+        "Offer and timings always easy to read",
+        "Same footer with location and contact"
+      ]
+    },
+    "kpis": [
+      "Membership enquiries",
+      "Walk-ins mentioning Instagram",
+      "Reel reach in the local area",
+      "Story replies"
+    ],
+    "cover": "https://cbewypnoboyaknagckpq.supabase.co/storage/v1/object/public/portfolio-media/1788010616830_jshao.png"
+  },
+  {
+    "slug": "poster-design",
+    "brand": "Poster & Creative Library",
+    "title": "Poster design across retail, healthcare and fitness",
+    "summary": "Every poster here was designed for a real business: product launches, offers, buying guides, seasonal campaigns and bilingual Arabic/English creatives.",
+    "cover": "https://cbewypnoboyaknagckpq.supabase.co/storage/v1/object/public/portfolio-media/1788014237056_ct1sq.jpg",
+    "type": "gallery",
+    "groups": [
+      {
+        "name": "Sports Way Trading",
+        "examples": [
+          {
+            "src": "https://cbewypnoboyaknagckpq.supabase.co/storage/v1/object/public/portfolio-media/1788014242518_s0bnvkr.jpeg",
+            "alt": "Sports Way poster"
+          },
+          {
+            "src": "https://cbewypnoboyaknagckpq.supabase.co/storage/v1/object/public/portfolio-media/1788014233662_88mdz4.png",
+            "alt": "Sports Way poster"
+          },
+          {
+            "src": "https://cbewypnoboyaknagckpq.supabase.co/storage/v1/object/public/portfolio-media/1788010604865_qz78.png",
+            "alt": "Sports Way poster"
+          },
+          {
+            "src": "https://cbewypnoboyaknagckpq.supabase.co/storage/v1/object/public/portfolio-media/1786009582607_1yw9li.jpg",
+            "alt": "Sports Way poster"
+          },
+          {
+            "src": "https://cbewypnoboyaknagckpq.supabase.co/storage/v1/object/public/portfolio-media/1788010660710_apsq0k.png",
+            "alt": "Sports Way poster"
+          },
+          {
+            "src": "https://cbewypnoboyaknagckpq.supabase.co/storage/v1/object/public/portfolio-media/1788014228442_e3tj2r.jpg",
+            "alt": "Sports Way poster"
+          },
+          {
+            "src": "https://cbewypnoboyaknagckpq.supabase.co/storage/v1/object/public/portfolio-media/1788010592532_i0olbf.png",
+            "alt": "Sports Way poster"
+          },
+          {
+            "src": "https://cbewypnoboyaknagckpq.supabase.co/storage/v1/object/public/portfolio-media/1788010572763_evz5k8.png",
+            "alt": "Sports Way poster"
+          },
+          {
+            "src": "https://cbewypnoboyaknagckpq.supabase.co/storage/v1/object/public/portfolio-media/1788014237056_ct1sq.jpg",
+            "alt": "Sports Way poster"
+          },
+          {
+            "src": "https://cbewypnoboyaknagckpq.supabase.co/storage/v1/object/public/portfolio-media/1788010528773_gf3vz.png",
+            "alt": "Sports Way poster"
+          },
+          {
+            "src": "https://cbewypnoboyaknagckpq.supabase.co/storage/v1/object/public/portfolio-media/1793884901127_15cdue.png",
+            "alt": "Sports Way poster"
+          },
+          {
+            "src": "https://cbewypnoboyaknagckpq.supabase.co/storage/v1/object/public/portfolio-media/1793884899693_gb3mjj.png",
+            "alt": "Sports Way poster"
+          },
+          {
+            "src": "https://cbewypnoboyaknagckpq.supabase.co/storage/v1/object/public/portfolio-media/1788014235964_0jd818.png",
+            "alt": "Sports Way poster"
+          },
+          {
+            "src": "https://cbewypnoboyaknagckpq.supabase.co/storage/v1/object/public/portfolio-media/1788013964553_1dkhrs.jpg",
+            "alt": "Sports Way poster"
+          },
+          {
+            "src": "https://cbewypnoboyaknagckpq.supabase.co/storage/v1/object/public/portfolio-media/1788013933205_32wlg.jpg",
+            "alt": "Sports Way poster"
+          },
+          {
+            "src": "https://cbewypnoboyaknagckpq.supabase.co/storage/v1/object/public/portfolio-media/1788010679316_wkp74v.png",
+            "alt": "Sports Way poster"
+          },
+          {
+            "src": "https://cbewypnoboyaknagckpq.supabase.co/storage/v1/object/public/portfolio-media/1788014230337_dghvj.png",
+            "alt": "Sports Way poster"
+          },
+          {
+            "src": "https://cbewypnoboyaknagckpq.supabase.co/storage/v1/object/public/portfolio-media/1788014232450_5kwmia.png",
+            "alt": "Sports Way poster"
+          },
+          {
+            "src": "https://cbewypnoboyaknagckpq.supabase.co/storage/v1/object/public/portfolio-media/1788014231384_hmh9n.png",
+            "alt": "Sports Way poster"
+          },
+          {
+            "src": "https://cbewypnoboyaknagckpq.supabase.co/storage/v1/object/public/portfolio-media/1788014225564_dfbkip.png",
+            "alt": "Sports Way poster"
+          }
+        ]
+      },
+      {
+        "name": "Mamma Care Nursing Services",
+        "examples": [
+          {
+            "src": "https://cbewypnoboyaknagckpq.supabase.co/storage/v1/object/public/portfolio-media/1793884898259_yp2ln.png",
+            "alt": "Mamma Care poster"
+          },
+          {
+            "src": "https://cbewypnoboyaknagckpq.supabase.co/storage/v1/object/public/portfolio-media/1793884895557_dk4mnv7.png",
+            "alt": "Mamma Care poster"
+          },
+          {
+            "src": "https://cbewypnoboyaknagckpq.supabase.co/storage/v1/object/public/portfolio-media/1788010699576_b6v5ae.jpeg",
+            "alt": "Mamma Care poster"
+          },
+          {
+            "src": "https://cbewypnoboyaknagckpq.supabase.co/storage/v1/object/public/portfolio-media/1788010646777_qoid1t.jpeg",
+            "alt": "Mamma Care poster"
+          },
+          {
+            "src": "https://cbewypnoboyaknagckpq.supabase.co/storage/v1/object/public/portfolio-media/1788014239874_gddd4f.jpg",
+            "alt": "Mamma Care poster"
+          }
+        ]
+      },
+      {
+        "name": "Q Fit Gym",
+        "examples": [
+          {
+            "src": "https://cbewypnoboyaknagckpq.supabase.co/storage/v1/object/public/portfolio-media/1788010616830_jshao.png",
+            "alt": "Q Fit Gym design"
+          },
+          {
+            "src": "https://cbewypnoboyaknagckpq.supabase.co/storage/v1/object/public/portfolio-media/1788014229538_ej3f3j.jpeg",
+            "alt": "Q Fit Gym design"
+          }
+        ]
+      }
+    ]
+  }
+]

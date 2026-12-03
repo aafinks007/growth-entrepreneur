@@ -13,6 +13,7 @@ const Skills = lazy(() => import('./pages/Services'));
 const SkillDetail = lazy(() => import('./pages/ServiceDetail'));
 const Projects = lazy(() => import('./pages/Projects'));
 const ProjectCategory = lazy(() => import('./pages/ProjectCategory'));
+const CaseStudy = lazy(() => import('./pages/CaseStudy'));
 const Clients = lazy(() => import('./pages/Clients'));
 const ClientDetail = lazy(() => import('./pages/ClientDetail'));
 const Contact = lazy(() => import('./pages/Contact'));
@@ -77,6 +78,7 @@ function App() {
           <Route path="/services/:slug" element={<OldServiceRedirect />} />
           <Route path="/projects" element={<Projects />} />
           <Route path="/projects/:slug" element={<ProjectCategory />} />
+          <Route path="/strategy/:slug" element={<CaseStudy />} />
           <Route path="/clients" element={<SettingGate settingKey="show_clients"><Clients /></SettingGate>} />
           <Route path="/clients/:id" element={<SettingGate settingKey="show_clients"><ClientDetail /></SettingGate>} />
           <Route path="/businesses" element={<SettingGate settingKey="show_businesses"><Businesses /></SettingGate>} />
