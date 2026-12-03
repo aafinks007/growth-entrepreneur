@@ -3,8 +3,10 @@ import { m as motion } from 'framer-motion';
 import { useState, useEffect } from 'react';
 import { LazyVideo, LazyBg } from '../components/LazyMedia';
 import { db as supabase } from '../lib/db';
+import { useTitle } from '../lib/useTitle';
 
 const BusinessDetail = () => {
+  useTitle('Business');
   const { id } = useParams();
   
   const [business, setBusiness] = useState(null);

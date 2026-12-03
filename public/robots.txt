@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+
+Sitemap: https://growth-entrepreneur-aafin.vercel.app/sitemap.xml

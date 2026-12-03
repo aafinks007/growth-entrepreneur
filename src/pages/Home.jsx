@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useState, useEffect, lazy, Suspense } from 'react';
 import { db as supabase } from '../lib/db';
 import OptImg from '../components/OptImg';
+import { useTitle } from '../lib/useTitle';
 
 const NetworkBackground = lazy(() => import('../components/NetworkBackground'));
 
@@ -57,6 +58,7 @@ const wordVariants = {
 };
 
 const Home = () => {
+  useTitle(null);
   const navigate = useNavigate();
   const profileQuery = supabase.from('profile_info').select('*').eq('id', 1).single();
   const imagesQuery = supabase.from('home_images').select('*').eq('is_visible', true).order('order_index', { ascending: true }).order('created_at', { ascending: false });

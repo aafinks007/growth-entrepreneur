@@ -18,6 +18,7 @@ const CaseStudy = lazy(() => import('./pages/CaseStudy'));
 const Clients = lazy(() => import('./pages/Clients'));
 const ClientDetail = lazy(() => import('./pages/ClientDetail'));
 const Contact = lazy(() => import('./pages/Contact'));
+const NotFound = lazy(() => import('./pages/NotFound'));
 const Businesses = lazy(() => import('./pages/Businesses'));
 const BusinessDetail = lazy(() => import('./pages/BusinessDetail'));
 const AdminLogin = lazy(() => import('./pages/Admin/AdminLogin'));
@@ -106,6 +107,7 @@ function App() {
           <Route path="/admin" element={<AdminLogin />} />
           <Route path="/admin/dashboard" element={<AdminDashboard />} />
           <Route path="/admin/reset-password" element={<AdminResetPassword />} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
         </Suspense>
         <Footer />

@@ -4,6 +4,7 @@ import { m as motion, AnimatePresence } from 'framer-motion';
 import { ArrowLeft, Target, Users, CalendarDays, Palette, BarChart3, MessageCircle, X } from 'lucide-react';
 import strategies from '../data/contentStrategies.json';
 import OptImg from '../components/OptImg';
+import { useTitle } from '../lib/useTitle';
 
 const WHATSAPP_LINK = 'https://wa.me/97470294134';
 
@@ -74,6 +75,7 @@ const CaseStudy = () => {
   const { slug } = useParams();
   const [poster, setPoster] = useState(null);
   const data = strategies.find((s) => s.slug === slug);
+  useTitle(data?.cardTitle || data?.brand);
   if (!data) return <Navigate to="/projects/content-strategy" replace />;
 
   const posterCount = data.type === 'gallery'

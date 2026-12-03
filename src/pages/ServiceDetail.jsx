@@ -1,11 +1,13 @@
 import { useParams, Link, Navigate } from 'react-router-dom';
 import { m as motion } from 'framer-motion';
 import skills from '../data/servicesDetails.json';
+import { useTitle } from '../lib/useTitle';
 
 const SkillDetail = () => {
   const { slug } = useParams();
   
   const service = skills.find(s => s.slug === slug);
+  useTitle(service?.name);
 
   if (!service) {
     return <Navigate to="/skills" replace />;

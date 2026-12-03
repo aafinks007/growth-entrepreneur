@@ -3,8 +3,10 @@ import { Link } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 import { LazyVideo, LazyBg } from '../components/LazyMedia';
 import { categoriesQuery, cardDelay } from '../lib/portfolioData';
+import { useTitle } from '../lib/useTitle';
 
 const Projects = () => {
+  useTitle('Projects');
   // Show the last saved list instantly, then refresh it
   const [categories, setCategories] = useState(() => categoriesQuery().cached() || []);
   const [loading, setLoading] = useState(() => !categoriesQuery().cached());

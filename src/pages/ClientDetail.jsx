@@ -3,8 +3,10 @@ import { m as motion } from 'framer-motion';
 import { useState, useEffect } from 'react';
 import { LazyVideo, LazyBg } from '../components/LazyMedia';
 import { db as supabase } from '../lib/db';
+import { useTitle } from '../lib/useTitle';
 
 const ClientDetail = () => {
+  useTitle('Client work');
   const { id } = useParams();
   
   const [client, setClient] = useState(null);

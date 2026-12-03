@@ -5,6 +5,7 @@ import { LazyVideo, LazyBg } from '../components/LazyMedia';
 import { categoriesQuery, projectsQuery, cardDelay } from '../lib/portfolioData';
 import strategies from '../data/contentStrategies.json';
 import OptImg from '../components/OptImg';
+import { useTitle } from '../lib/useTitle';
 
 // Social profiles (Instagram etc.) refuse to load inside an iframe, so their cards open the screenshot
 // with a button to the live profile instead.
@@ -36,6 +37,7 @@ const ProjectCategory = () => {
   const [category, setCategory] = useState(initial);
   const [loading, setLoading] = useState(!initial);
   const [error, setError] = useState(false);
+  useTitle(category?.title?.trim());
 
   useEffect(() => {
     let alive = true;

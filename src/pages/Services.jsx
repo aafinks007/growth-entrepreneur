@@ -2,6 +2,7 @@ import { m as motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { ChevronRight } from 'lucide-react';
 import skills from '../data/servicesDetails.json';
+import { useTitle } from '../lib/useTitle';
 
 const ICONS = {
   'Web Development & AI': '🌐',
@@ -17,6 +18,7 @@ const groups = skills.reduce((acc, s) => {
 }, {});
 
 const Skills = () => {
+  useTitle('Skills');
   return (
     <div style={{ paddingTop: 'clamp(110px, 18vw, 140px)' }}>
       <section className="container">

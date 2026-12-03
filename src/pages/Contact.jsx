@@ -1,6 +1,8 @@
 import { m as motion } from 'framer-motion';
+import { useTitle } from '../lib/useTitle';
 
 const Contact = () => {
+  useTitle('Contact');
   return (
     <div style={{ paddingTop: '140px' }}>
       <section className="container">

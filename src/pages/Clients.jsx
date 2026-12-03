@@ -3,8 +3,10 @@ import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { db as supabase } from '../lib/db';
 import OptImg from '../components/OptImg';
+import { useTitle } from '../lib/useTitle';
 
 const Clients = () => {
+  useTitle('Clients');
   const [clients, setClients] = useState([]);
   const [loading, setLoading] = useState(true);
 
