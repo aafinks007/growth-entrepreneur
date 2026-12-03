@@ -590,7 +590,8 @@ input[type="file"]::file-selector-button:hover { background: rgba(59, 130, 246, 
 .cs-audience { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.85rem; }
 .cs-mix { display: flex; height: 12px; border-radius: 999px; overflow: hidden; gap: 3px; margin-bottom: 1.25rem; }
 .cs-mix span { display: block; }
-.cs-pillars { display: grid; gap: 1rem; }
+.cs-pillars { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+.cs-pillar, .cs-section, .cs-hero-text { min-width: 0; }
 .cs-pillar { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 18px; padding: 1.15rem 1.15rem 1.25rem; }
 .cs-pillar-head { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.4rem; }
 .cs-pillar-head .cs-h3 { margin: 0; flex: 1; }
