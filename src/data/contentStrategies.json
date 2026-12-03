@@ -232,7 +232,9 @@
       "Website clicks from Stories",
       "Cost per enquiry on boosted posts"
     ],
-    "cover": "https://cbewypnoboyaknagckpq.supabase.co/storage/v1/object/public/portfolio-media/1788014242518_s0bnvkr.jpeg"
+    "cover": "https://cbewypnoboyaknagckpq.supabase.co/storage/v1/object/public/portfolio-media/1788014242518_s0bnvkr.jpeg",
+    "cardTitle": "Sports Way: Content Strategy",
+    "cardSubtitle": "Gym equipment retail · 20 real posters"
   },
   {
     "slug": "mamma-care-nursing",
@@ -374,7 +376,9 @@
       "Shares in family groups",
       "Saves on tips posts"
     ],
-    "cover": "https://cbewypnoboyaknagckpq.supabase.co/storage/v1/object/public/portfolio-media/1793884895557_dk4mnv7.png"
+    "cover": "https://cbewypnoboyaknagckpq.supabase.co/storage/v1/object/public/portfolio-media/1793884895557_dk4mnv7.png",
+    "cardTitle": "Mamma Care: Content Strategy",
+    "cardSubtitle": "Home nursing · Arabic-first · 5 posters"
   },
   {
     "slug": "q-fit-gym-mansoura",
@@ -507,7 +511,157 @@
       "Reel reach in the local area",
       "Story replies"
     ],
-    "cover": "https://cbewypnoboyaknagckpq.supabase.co/storage/v1/object/public/portfolio-media/1788010616830_jshao.png"
+    "cover": "https://cbewypnoboyaknagckpq.supabase.co/storage/v1/object/public/portfolio-media/1788010616830_jshao.png",
+    "cardTitle": "Q Fit Gym: Brand & Content",
+    "cardSubtitle": "Gym membership · brand foundations"
+  },
+  {
+    "slug": "tripnoc-travel",
+    "brand": "Tripnoc",
+    "title": "Launch content plan for a travel brand",
+    "summary": "A concept content strategy for launching a travel and trip-planning brand to GCC residents: what to post in the first 90 days to build trust, grow an audience and turn saves into bookings.",
+    "facts": [
+      [
+        "Type",
+        "Concept strategy (pitch)"
+      ],
+      [
+        "Industry",
+        "Travel & tour packages"
+      ],
+      [
+        "Market",
+        "Qatar & GCC residents"
+      ],
+      [
+        "Platforms",
+        "Instagram, TikTok, WhatsApp"
+      ],
+      [
+        "Languages",
+        "English + Arabic + Malayalam"
+      ]
+    ],
+    "challenge": "A new travel brand has no reviews, no followers and competes with big booking apps. People only book with a small brand when they trust it and when the trip feels easy.",
+    "goal": "Become the account people save when they plan a holiday: inspire with destinations, make planning feel simple with ready itineraries, and move ready-to-book people to WhatsApp.",
+    "audiences": [
+      [
+        "Families on school holidays",
+        "Need safe, simple packages with kids in mind and clear prices."
+      ],
+      [
+        "Young professionals",
+        "Long weekends and Eid breaks: short, exciting trips that fit leave days."
+      ],
+      [
+        "Couples",
+        "Honeymoons and anniversaries: comfort and unique experiences."
+      ]
+    ],
+    "pillars": [
+      {
+        "name": "Destination Inspiration",
+        "share": 30,
+        "why": "Short reels of places GCC travellers can reach in a few hours, such as Georgia, Azerbaijan, Turkey and Kerala, built to stop the scroll.",
+        "examples": []
+      },
+      {
+        "name": "Ready Itineraries",
+        "share": 25,
+        "why": "Carousels like '3 days in Baku' with day-by-day plans and budgets. Highly saved and shared.",
+        "examples": []
+      },
+      {
+        "name": "Packages & Deals",
+        "share": 20,
+        "why": "Clear price-from posters for Eid, National Day and school holidays, with what is included and a WhatsApp button.",
+        "examples": []
+      },
+      {
+        "name": "Traveller Stories",
+        "share": 15,
+        "why": "Photos and short videos from real travellers (with permission) to build proof as the brand grows.",
+        "examples": []
+      },
+      {
+        "name": "Travel Tips",
+        "share": 10,
+        "why": "Visa basics, packing lists and money tips that position the brand as the helpful expert.",
+        "examples": []
+      }
+    ],
+    "week": [
+      [
+        "Sun",
+        "Destination reel"
+      ],
+      [
+        "Mon",
+        "Itinerary carousel"
+      ],
+      [
+        "Tue",
+        "Travel tip"
+      ],
+      [
+        "Wed",
+        "Package or deal poster"
+      ],
+      [
+        "Thu",
+        "Weekend-trip idea reel"
+      ],
+      [
+        "Fri",
+        "Stories: polls on next destination"
+      ],
+      [
+        "Sat",
+        "Traveller story + WhatsApp broadcast"
+      ]
+    ],
+    "funnel": [
+      [
+        "Inspire",
+        "Reels show places people can reach quickly."
+      ],
+      [
+        "Plan",
+        "Itineraries and tips get saved for later."
+      ],
+      [
+        "Book",
+        "Package posters and Story links open WhatsApp."
+      ],
+      [
+        "Share",
+        "Traveller stories bring friends and family."
+      ]
+    ],
+    "design": {
+      "colors": [
+        "#0EA5E9",
+        "#0F172A",
+        "#F59E0B",
+        "#FFFFFF"
+      ],
+      "rules": [
+        "Bright destination photography, people in the frame",
+        "Price-from and dates always readable on a phone",
+        "One template per pillar so the feed is easy to scan",
+        "9:16 first for reels and Stories, 4:5 for feed posts"
+      ]
+    },
+    "kpis": [
+      "Saves and shares on itineraries",
+      "WhatsApp enquiries per package post",
+      "Reel reach from non-followers",
+      "Story link taps",
+      "Cost per enquiry on boosted posts"
+    ],
+    "cover": "/covers/tripnoc.svg",
+    "cardTitle": "Tripnoc: Travel Launch Plan",
+    "cardSubtitle": "Concept strategy · 90-day content plan"
   },
   {
     "slug": "poster-design",
@@ -640,6 +794,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cardTitle": "Poster Design Library",
+    "cardSubtitle": "27 posters · retail, healthcare, fitness"
   }
 ]

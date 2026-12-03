@@ -19,6 +19,10 @@
             P[B + path] = fetch(B + path, { headers: { apikey: K, Authorization: 'Bearer ' + K, Accept: one ? 'application/vnd.pgrst.object+json' : 'application/json' } });
           };
           go('settings?select=key%2Cvalue');
+          if (/^\/projects/.test(location.pathname)) {
+            go('project_categories?select=*&is_visible=eq.true&order=order_index.asc%2Cid');
+            go('projects?select=*&is_visible=eq.true&order=order_index.asc%2Ccreated_at.desc');
+          }
           if (location.pathname === '/') {
             go('profile_info?select=*&id=eq.1', true);
             go('home_images?select=*&is_visible=eq.true&order=order_index.asc%2Ccreated_at.desc');

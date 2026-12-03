@@ -2,7 +2,8 @@ import { useParams, Link, Navigate, useNavigate } from 'react-router-dom';
 import { m as motion } from 'framer-motion';
 import { useState, useEffect } from 'react';
 import { LazyVideo, LazyBg } from '../components/LazyMedia';
-import { db as supabase } from '../lib/db';
+import { categoriesQuery, projectsQuery, cardDelay } from '../lib/portfolioData';
+import strategies from '../data/contentStrategies.json';
 import OptImg from '../components/OptImg';
 
 // Social profiles (Instagram etc.) refuse to load inside an iframe, so their cards open the screenshot
@@ -16,44 +17,37 @@ const ProjectCategory = () => {
   const { slug } = useParams();
   const navigate = useNavigate();
   
-  const [category, setCategory] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(false);
   const [selectedMedia, setSelectedMedia] = useState(null); // For Lightbox { url, type }
 
+  // Category + its projects, built from the two shared (cached) requests
+  const build = (cats, projects) => {
+    const cat = (cats || []).find((c) => c.slug === slug);
+    if (!cat) return null;
+    let items = (projects || []).filter((p) => String(p.category_id) === String(cat.id));
+    if (slug === 'content-strategy') {
+      // Case-study pages from src/data/contentStrategies.json come first; the old template placeholder is dropped
+      const cases = strategies.map((st) => ({ id: `case-${st.slug}`, title: st.cardTitle, category: st.cardSubtitle, image: st.cover, website_link: `/strategy/${st.slug}` }));
+      items = [...cases, ...items.filter((p) => p.id !== 'cs-1')];
+    }
+    return { ...cat, items };
+  };
+
+  const initial = build(categoriesQuery().cached(), projectsQuery().cached());
+  const [category, setCategory] = useState(initial);
+  const [loading, setLoading] = useState(!initial);
+  const [error, setError] = useState(false);
+
   useEffect(() => {
-    const fetchCategoryAndProjects = async () => {
-      const { data: catData, error: catError } = await supabase
-        .from('project_categories')
-        .select('*')
-        .eq('slug', slug)
-        .single();
-      
-      if (catError || !catData) {
-        setError(true);
-        setLoading(false);
-        return;
-      }
-
-      const { data: projData, error: projError } = await supabase
-        .from('projects')
-        .select('*')
-        .eq('category_id', catData.id)
-        .eq('is_visible', true)
-        .order('order_index', { ascending: true })
-        .order('created_at', { ascending: false });
-
-      if (!projError) {
-        catData.items = projData;
-      } else {
-        catData.items = [];
-      }
-      
-      setCategory(catData);
+    let alive = true;
+    Promise.all([categoriesQuery(), projectsQuery()]).then(([{ data: cats }, { data: projects }]) => {
+      if (!alive) return;
+      const next = build(cats, projects);
+      if (next) setCategory(next);
+      else setError(true);
       setLoading(false);
-    };
-
-    fetchCategoryAndProjects();
+    });
+    return () => { alive = false; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [slug]);
 
   if (loading) {
@@ -187,7 +181,7 @@ const ProjectCategory = () => {
                   initial={{ opacity: 0, scale: 0.9 }}
                   whileInView={{ opacity: 1, scale: 1 }}
                   viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: index * 0.1 }}
+                  transition={{ duration: 0.5, delay: cardDelay(index) }}
                   onClick={() => {
                     if (isInternalLink(item.website_link)) {
                       navigate(item.website_link);

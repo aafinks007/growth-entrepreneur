@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0EA5E9"/>
+      <stop offset="0.55" stop-color="#38BDF8"/>
+      <stop offset="1" stop-color="#FDE68A"/>
+    </linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0369A1"/>
+      <stop offset="1" stop-color="#0F172A"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#sky)"/>
+  <circle cx="590" cy="330" r="110" fill="#FBBF24" opacity="0.95"/>
+  <path d="M0 610 L150 470 L250 560 L380 400 L520 560 L640 460 L800 590 L800 1000 L0 1000 Z" fill="#1E3A8A" opacity="0.55"/>
+  <path d="M0 660 L120 560 L260 650 L400 520 L560 650 L700 570 L800 640 L800 1000 L0 1000 Z" fill="#1E40AF" opacity="0.8"/>
+  <rect y="700" width="800" height="300" fill="url(#sea)"/>
+  <path d="M120 250 q40 -30 80 0 q40 -30 80 0" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" opacity="0.8"/>
+  <g transform="translate(250 170) rotate(-12)">
+    <path d="M0 0 L120 0 L170 -18 Q190 -24 186 -8 L150 10 L120 14 L0 14 Z" fill="#FFFFFF"/>
+    <path d="M60 2 L30 -40 L50 -40 L95 2 Z M60 12 L30 52 L50 52 L95 12 Z" fill="#FFFFFF"/>
+  </g>
+  <path d="M230 200 C 150 260, 120 330, 70 360" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-dasharray="4 14" stroke-linecap="round" opacity="0.9"/>
+  <text x="60" y="800" font-family="Outfit, Arial, sans-serif" font-size="104" font-weight="800" fill="#FFFFFF">Tripnoc</text>
+  <text x="64" y="860" font-family="Outfit, Arial, sans-serif" font-size="38" font-weight="600" fill="#FDE68A">Travel launch content plan</text>
+  <rect x="64" y="900" width="250" height="52" rx="26" fill="#F59E0B"/>
+  <text x="189" y="935" text-anchor="middle" font-family="Outfit, Arial, sans-serif" font-size="26" font-weight="700" fill="#0F172A">90-DAY PLAN</text>
+</svg>

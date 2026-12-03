@@ -2,30 +2,22 @@ import { m as motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 import { LazyVideo, LazyBg } from '../components/LazyMedia';
-import { db as supabase } from '../lib/db';
+import { categoriesQuery, cardDelay } from '../lib/portfolioData';
 
 const Projects = () => {
-  const [categories, setCategories] = useState([]);
-  const [loading, setLoading] = useState(true);
+  // Show the last saved list instantly, then refresh it
+  const [categories, setCategories] = useState(() => categoriesQuery().cached() || []);
+  const [loading, setLoading] = useState(() => !categoriesQuery().cached());
 
   useEffect(() => {
-    const fetchCategories = async () => {
-      const { data, error } = await supabase
-        .from('project_categories')
-        .select('*')
-        .eq('is_visible', true)
-        .order('order_index', { ascending: true })
-        .order('id');
-      
-      if (error) {
-        console.error('Error fetching categories:', error);
-      } else {
-        setCategories(data);
-      }
+    let alive = true;
+    categoriesQuery().then(({ data, error }) => {
+      if (!alive) return;
+      if (error) console.error('Error fetching categories:', error);
+      else if (data) setCategories(data);
       setLoading(false);
-    };
-    
-    fetchCategories();
+    });
+    return () => { alive = false; };
   }, []);
 
   return (
@@ -54,7 +46,7 @@ const Projects = () => {
                 initial={{ opacity: 0, scale: 0.9 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
+                transition={{ duration: 0.5, delay: cardDelay(index) }}
                 style={{
                   position: 'relative',
                   borderRadius: '16px',

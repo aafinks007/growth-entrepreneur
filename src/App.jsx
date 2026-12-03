@@ -7,6 +7,7 @@ import Home from './pages/Home';
 import ScrollToTop from './components/ScrollToTop';
 import SettingGate from './components/SettingGate';
 import { getSetting } from './lib/siteSettings';
+import { prefetchPortfolio } from './lib/portfolioData';
 
 // Route-level code splitting: each page loads only when visited
 const Skills = lazy(() => import('./pages/Services'));
@@ -47,6 +48,23 @@ const useAIEnabled = (idle) => {
   return enabled;
 };
 
+// After the first page has loaded, quietly download the other main pages and the projects data,
+// so tapping Skills, Projects or a category opens instantly instead of waiting
+const usePrefetchPages = (idle) => {
+  useEffect(() => {
+    if (!idle) return;
+    const conn = navigator.connection;
+    if (conn && (conn.saveData || /2g/.test(conn.effectiveType || ''))) return;
+    prefetchPortfolio();
+    import('./pages/Services');
+    import('./pages/Projects');
+    import('./pages/ProjectCategory');
+    import('./pages/ServiceDetail');
+    import('./pages/CaseStudy');
+    import('./pages/Contact');
+  }, [idle]);
+};
+
 // Old /services links keep working
 const OldServiceRedirect = () => <Navigate to={`/skills/${useParams().slug}`} replace />;
 
@@ -62,6 +80,7 @@ if (typeof window !== 'undefined' && /type=recovery/.test(window.location.hash) 
 function App() {
   const idle = useWhenIdle();
   const aiEnabled = useAIEnabled(idle);
+  usePrefetchPages(idle);
   return (
     <LazyMotion features={domAnimation}>
     <MotionConfig reducedMotion="user">
